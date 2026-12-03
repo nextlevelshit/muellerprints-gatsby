@@ -28,167 +28,333 @@ order: 3
 
 	<div className="row">
 		<form className="form" method="POST" id="checklist">
-			<div className="form-group">
-				<label className="control-label col-sm-8">Vor- & Nachname *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="name" name="name" />
-					<span className="help-block" />
-				</div>
-			</div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Vor- & Nachname *</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="name" required/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Firma</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="firma"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Kundennummer (falls bekannt)</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="kundennummer"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Straße und Hausnummer *</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="street" required/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Postleitzahl *</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="zip" required/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Stadt *</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="town" required/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Telefonnummer [für Rückfragen] *</label>
+          <div className="col-sm-8">
+            <input type="tel" className="form-control" name="phone" required/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">E-Mail-Adresse *</label>
+          <div className="col-sm-8">
+            <input type="email" className="form-control" name="mail" required/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <h3>Checkliste für Deinen Druckauftrag</h3>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Stichwort [Arbeitstitel, Dateiname, ...] *</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="title" required/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Produkt *</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="product" required>
+              <option value="">Bitte wählen</option>
+              <option value="Buch">Buch</option>
+              <option value="Broschüre / Heft">Broschüre / Heft</option>
+              <option value="Flyer">Flyer</option>
+              <option value="Postkarte">Postkarte</option>
+              <option value="Visitenkarte">Visitenkarte</option>
+              <option value="Plakat">Plakat</option>
+              <option value="Sonstiges">Sonstiges</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Beschnittenes Endformat *</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="format_wahl" required>
+              <option value="">Bitte wählen</option>
+              <option value="A6">A6 (105 × 148 mm)</option>
+              <option value="A5">A5 (148 × 210 mm)</option>
+              <option value="A4">A4 (210 × 297 mm)</option>
+              <option value="A3">A3 (297 × 420 mm)</option>
+              <option value="DIN lang">DIN lang (105 × 210 mm)</option>
+              <option value="55x85 Visitenkarte">Visitenkarte (55 × 85 mm)</option>
+              <option value="Maxipostkarte">Maxipostkarte (125 × 235 mm)</option>
+              <option value="eigenes">Eigenes Format</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="eigenes-format">
+          <label className="control-label col-sm-8">Breite [mm] *</label>
+          <div className="col-sm-8">
+            <input type="number" className="form-control" name="format_breite" min="1" step="any"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="eigenes-format">
+          <label className="control-label col-sm-8">Höhe [mm] *</label>
+          <div className="col-sm-8">
+            <input type="number" className="form-control" name="format_hoehe" min="1" step="any"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Ausrichtung *</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="orientation" required>
+              <option value="Hochformat">Hochformat</option>
+              <option value="Querformat">Querformat</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="seiten">
+          <label className="control-label col-sm-8">Seitenanzahl Inhalt *</label>
+          <div className="col-sm-8">
+            <input type="number" className="form-control" name="seiten" min="1" step="1"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Druckfarbe Inhalt *</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="farbe" required>
+              <option value="">Bitte wählen</option>
+              <option value="4/4">4/4 – beidseitig farbig</option>
+              <option value="4/0">4/0 – einseitig farbig</option>
+              <option value="4/1">4/1 – vorne farbig, hinten schwarz</option>
+              <option value="1/1">1/1 – beidseitig schwarz</option>
+              <option value="1/0">1/0 – einseitig schwarz</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Papier Inhalt *</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="papier" required>
+              <option value="">Bitte wählen</option>
+              <option value="Munken Lynx">Munken Lynx</option>
+              <option value="Munken Polar">Munken Polar</option>
+              <option value="Munken Pure">Munken Pure</option>
+              <option value="Munken Kristall">Munken Kristall</option>
+              <option value="VIVUS89 matt weiß">VIVUS89 matt weiß</option>
+              <option value="CC silk">CC silk</option>
+              <option value="CC glossy">CC glossy</option>
+              <option value="Color Copy">Color Copy</option>
+              <option value="anderes">Anderes Papier / Beratung gewünscht</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Grammatur Inhalt [g/m²] *</label>
+          <div className="col-sm-8">
+            <input type="number" className="form-control" name="grammatur" required min="50" max="450" step="1"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Auflage [Stückzahl] *</label>
+          <div className="col-sm-8">
+            <input type="number" className="form-control" name="edition" required min="1" step="1"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="cover">
+          <label className="control-label col-sm-8">Einband</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="einband">
+              <option value="">ohne / noch offen</option>
+              <option value="Softcover">Softcover</option>
+              <option value="Softcover naked">Softcover naked</option>
+              <option value="Hardcover">Hardcover</option>
+              <option value="Hardcover naked">Hardcover naked</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="cover">
+          <label className="control-label col-sm-8">Bindung / Heftung</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="bindung">
+              <option value="">noch offen</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="cover">
+          <label className="control-label col-sm-8">Druckfarbe Cover</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="cover_farbe">
+              <option value="">Bitte wählen</option>
+              <option value="4/4">4/4 – beidseitig farbig</option>
+              <option value="4/0">4/0 – einseitig farbig</option>
+              <option value="4/1">4/1 – vorne farbig, hinten schwarz</option>
+              <option value="1/1">1/1 – beidseitig schwarz</option>
+              <option value="1/0">1/0 – einseitig schwarz</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="cover">
+          <label className="control-label col-sm-8">Papier Cover</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="cover_papier">
+              <option value="">Bitte wählen</option>
+              <option value="Munken Lynx">Munken Lynx</option>
+              <option value="Munken Polar">Munken Polar</option>
+              <option value="Munken Pure">Munken Pure</option>
+              <option value="Munken Kristall">Munken Kristall</option>
+              <option value="VIVUS89 matt weiß">VIVUS89 matt weiß</option>
+              <option value="CC silk">CC silk</option>
+              <option value="CC glossy">CC glossy</option>
+              <option value="Color Copy">Color Copy</option>
+              <option value="anderes">Anderes Papier / Beratung gewünscht</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="cover">
+          <label className="control-label col-sm-8">Grammatur Cover [g/m²]</label>
+          <div className="col-sm-8">
+            <input type="number" className="form-control" name="cover_grammatur" min="50" max="450" step="1"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Folienkaschierung</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="folie">
+              <option value="">keine</option>
+              <option value="matt">matt</option>
+              <option value="glänzend">glänzend</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="hardcover">
+          <label className="control-label col-sm-8">Vor- und Nachsatz [Papier, Farbe]</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="vorsatz"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="hardcover">
+          <label className="control-label col-sm-8">Kapitalband Farbe</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="kapital"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="hardcover">
+          <label className="control-label col-sm-8">Lesezeichen Farbe</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="lesezeichen"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="hardcover">
+          <label className="control-label col-sm-8">Prägung [Text, Farbe, Position]</label>
+          <div className="col-sm-8">
+            <input type="text" className="form-control" name="praegung"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Liefertarif *</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="tarif" required>
+              <option value="Economy">Economy (4–5 Tage)</option>
+              <option value="Normal">Normal (2–3 Tage)</option>
+              <option value="Xpress">Xpress (1–2 Tage)</option>
+              <option value="Sofort">Sofort (1–3 Stunden)</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Datencheck</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="datencheck">
+              <option value="">nein</option>
+              <option value="ja">ja</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Verarbeitung / Sonderwünsche [Veredelung, Prägung, Sonstiges, ...]</label>
+          <div className="col-sm-8">
+            <textarea rows="6" className="form-control" name="wunsch"/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group">
+          <label className="control-label col-sm-8">Fertigstellung Wunschtermin *</label>
+          <div className="col-sm-8">
+            <input type="date" className="form-control" name="wunschtermin" required/>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <input type="hidden" name="format"/>
+        <input type="hidden" name="pages"/>
+        <input type="hidden" name="printing"/>
+        <input type="hidden" name="colors"/>
+        <input type="hidden" name="material"/>
+        <input type="hidden" name="cover-material"/>
+        <input type="hidden" name="description"/>
+        <input type="hidden" name="date"/>
+        <input type="hidden" name="kalkulation"/>
 
-			<div className="form-group">
-				<label className="control-label col-sm-8">Straße *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="street" name="street" />
-					<span className="help-block" />
-				</div>
-			</div>
-
-			<div className="form-group">
-				<label className="control-label col-sm-8">Postleitzahl *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="zip" name="zip" />
-					<span className="help-block" />
-				</div>
-			</div>
-
-			<div className="form-group">
-				<label className="control-label col-sm-5">Stadt *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="town" name="town" />
-					<span className="help-block" />
-				</div>
-			</div>
-
-			<div className="form-group">
-				<label className="control-label col-sm-8">Telefonnummer [für Rückfragen] *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="phone" name="phone" />
-					<span className="help-block" />
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Email-Adresse *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="mail" name="mail" />
-					<span className="help-block" />
-					<h3>Checkliste für Deinen Druckauftrag</h3>
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Stichwort [Artbeitstitel, Dateiname, ...]
-					*</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="title" name="title" />
-					<span className="help-block" />
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Produkt [Buch, Heft, Flyer, Postkarte,
-					...] *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="product" name="product" />
-					<span className="help-block" />
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Beschnittenes Endformat [mm] *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="format" name="format" />
-					<span className="help-block" />
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Seitenanzahl *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="pages" name="pages" />
-					<span className="help-block" />
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Ausrichtung *</label>
-				<div className="col-sm-8">
-					<select className="form-control input "
-									name="orientation" id="orientation">
-						<option>Hochformat</option>
-						<option>Querformat</option>
-					</select>
-				</div>
-			</div>
-
-			<div className="form-group">
-				<label className="control-label col-sm-8">Druck [Farbigkeit] *</label>
-				<div className="col-sm-8">
-					<select className="form-control " name="printing"
-									id="printing">
-						<option>1-seitig [nur Vorderseite bedruckt]</option>
-						<option>2-seitig [Vorder- &amp; Rückseite bedruck] duplex</option>
-					</select>
-				</div>
-			</div>
-
-			<div className="form-group">
-				<label className="control-label col-sm-8">Farbe *</label>
-				<div className="col-sm-8">
-					<select className=" form-control" id="colors"
-									name="colors">
-						<option>1/0 farbig schwarz/blanko</option>
-						<option>1/1 farbig schwarz/schwarz</option>
-						<option>4/0 farbig Euroskala/blanko</option>
-						<option>4/1 farbig Euroskala/schwarz</option>
-						<option>4/4 farbig Euroskala/Euroskala</option>
-					</select>
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Inhalt - Papier, Gewicht [z.B. Munken
-					Lynx 120g/m²] *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="material" name="material" />
-					<span className="help-block" />
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Umschlag (Cover) - Papier,
-					Gewicht [z.B. Munken Lynx 300g/m²] *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="cover-material"
-								 name="cover-material" />
-					<span className="help-block" />
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Auflage [Stückzahl] *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" placeholder="" id="edition" name="edition" />
-					<span className="help-block" />
-				</div>
-			</div>
-			<div className="form-group">
-				<label className="control-label col-sm-8">Verarbeitung [Bindeart, Hardcover,
-					Softcover, Veredelung, Prägung, Sonstiges, ...] * </label>
-				<div className="col-sm-8">
-					<textarea rows="6" className="form-control" id="description" name="description"></textarea>
-				</div>
-			</div>
-
-			<div className="form-group">
-				<label className="control-label col-sm-8">Fertigstellung Wunschtermin *</label>
-				<div className="col-sm-8">
-					<input type="text" className="form-control" name="date" id="date" />
-					<span className="help-block" />
-				</div>
-			</div>
-
-			<div className="form-group">
-
-				<div className="col-sm-8">
-					<br />
-					<br />
-					<br />
-					<button type="submit" className="btn btn-primary">Abschicken</button>
-				</div>
-			</div>
+        <div className="form-group">
+          <div className="col-sm-8">
+            <br/>
+            <br/>
+            <button type="submit" className="btn btn-primary">Abschicken</button>
+          </div>
+        </div>
 		</form>
 	</div>
 	<br />

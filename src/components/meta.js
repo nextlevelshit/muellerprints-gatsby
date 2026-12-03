@@ -90,6 +90,7 @@ const Meta = ({ pagePath = "", pageSEO }) => {
 				integrity="sha256-2krYZKh//PcchRtd+H+VyyQoZ/e3EcrkxhM8ycwASPA="
 				crossOrigin="anonymous"></script>
 			<script type="text/javascript" src="/scripts/scroll-top.js" />
+			<script type="text/javascript" src="/scripts/anfrage-felder.js" />
 			<script type="text/javascript" src="/scripts/send-inquiry.js" />
 			<script type="text/javascript" src="/scripts/send-checklist.js" />
 			<script type="text/javascript" src="/scripts/hardcover-calculation.js" />
