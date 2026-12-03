@@ -10613,3 +10613,15 @@ a.text-white:focus {
 .bootstrap-select > select {
 	display: none !important;
 }
+
+/* Datumsfeld: die Zeilenhöhe von 34px (oben) schiebt das Datum aus dem Feld */
+input[type="date"].form-control {
+	line-height: normal;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+input[type="date"].form-control::-webkit-date-and-time-value {
+	text-align: left;
+	margin: 0;
+}

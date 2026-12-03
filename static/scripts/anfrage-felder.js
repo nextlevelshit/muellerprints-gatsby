@@ -12,6 +12,24 @@
     document.querySelectorAll(FORMULARE).forEach(fuellen);
   }
 
+  // Alle sichtbaren Fragen und Antworten in der Reihenfolge des Formulars, im selben Wortlaut (für die Mail)
+  function angaben(form) {
+    // im Bestellformular steht diese Überschrift oberhalb des Formulars
+    var zeilen = form.id === 'checklist' ? [['Rechnungsanschrift']] : [];
+    form.querySelectorAll('h3, .form-group').forEach(function (el) {
+      if (el.tagName === 'H3') return zeilen.push([el.textContent.trim()]);
+      var label = el.querySelector('label');
+      var feld = el.querySelector('input, select, textarea');
+      if (!label || !feld || feld.disabled) return;
+      var antwort = feld.value.trim();
+      // eine nicht gewählte Pflichtauswahl bleibt leer, sonst zählt der angezeigte Text
+      if (feld.tagName === 'SELECT') antwort = !feld.value && feld.required ? '' : feld.options[feld.selectedIndex].text;
+      if (feld.type === 'date') antwort = antwort.split('-').reverse().join('.');
+      zeilen.push([label.textContent.replace(/\s*\*\s*$/, '').trim(), antwort || '–']);
+    });
+    return JSON.stringify(zeilen);
+  }
+
   function fuellen(form) {
     if (!form.elements.format_wahl) return;
     var f = form.elements;
@@ -54,11 +72,11 @@
     f.colors.value = wert('farbe');
     f.printing.value = !wert('farbe') ? '' : (/\/0$/.test(wert('farbe')) ? '1-seitig' : '2-seitig');
     f.material.value = papier || 'bitte beraten';
-    var anschrift = f['cover-material'] ? '' : [wert('street'), [wert('zip'), wert('town')].filter(Boolean).join(' ')].filter(Boolean).join(', ');
     f.description.value = [
-      ['Anschrift', anschrift],
       ['Einband', wert('einband')], ['Bindung', wert('bindung')], ['Folie', wert('folie')], ['Firma', wert('firma')], ['Wünsche', wert('wunsch')]
     ].filter(function (p) { return p[1]; }).map(function (p) { return p[0] + ': ' + p[1]; }).join(' | ') || 'keine weiteren Angaben';
+
+    if (f.angaben) f.angaben.value = angaben(form);
 
     // nur im Bestellformular
     if (f['cover-material']) {
