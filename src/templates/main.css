@@ -10625,3 +10625,81 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 	text-align: left;
 	margin: 0;
 }
+
+/* Anfrage- und Bestellformular: kompakt, ab Tablet zwei Felder nebeneinander */
+#inquiry .col-sm-8 > h3,
+#checklist .col-sm-8 > h3 {
+	margin: 14px 0 0;
+}
+
+#inquiry .form-group,
+#checklist .form-group {
+	margin-bottom: 0;
+}
+
+#inquiry .control-label,
+#checklist .control-label {
+	margin-top: 6px;
+	margin-bottom: 1px;
+}
+
+#inquiry .form-group .col-sm-8,
+#inquiry .form-group .control-label,
+#checklist .form-group .col-sm-8,
+#checklist .form-group .control-label {
+	float: none;
+	width: 100%;
+}
+
+@media (min-width: 768px) {
+	#inquiry,
+	#checklist {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: end;
+		width: 66.66666667%;
+	}
+
+	#inquiry > .col-sm-8,
+	#checklist > .col-sm-8 {
+		grid-column: 1 / -1;
+		width: 100%;
+	}
+
+	/* diese Felder bekommen die ganze Zeile */
+	#inquiry .form-group:has([name="name"]),
+	#inquiry .form-group:has([name="street"]),
+	#inquiry .form-group:has([name="title"]),
+	#inquiry .form-group:has(textarea),
+	#inquiry .form-group:has(button),
+	#checklist .form-group:has([name="street"]),
+	#checklist .form-group:has([name="title"]),
+	#checklist .form-group:has(textarea),
+	#checklist .form-group:has(button) {
+		grid-column: 1 / -1;
+	}
+
+	/* nebeneinander enger als zum Rand */
+	#inquiry .form-group .col-sm-8,
+	#inquiry .form-group .control-label,
+	#checklist .form-group .col-sm-8,
+	#checklist .form-group .control-label {
+		padding-right: 8px;
+		padding-left: 15px;
+	}
+}
+
+#inquiry textarea.form-control,
+#checklist textarea.form-control {
+	height: 64px;
+}
+
+#inquiry .form-group:has(button),
+#checklist .form-group:has(button) {
+	margin-top: 12px;
+}
+
+#inquiry .form-group:has(button) br,
+#checklist .form-group:has(button) br {
+	display: none;
+}
