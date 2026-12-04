@@ -91,17 +91,27 @@ import Einbanddecke from "../src/components/einbanddecke"
 		<h3>Softcover</h3>
 		<h4>Schema eines 4-seitigen Umschlags:</h4>
 		<br />
-		<h4>U1 = Titel vorne außen</h4>
-		<div><img src="/images/icons/U1new.png" style="width: 40%; border: solid 1px; padding: 0 8px 0" alt={"..."} />
+		<div className="row">
+			<div className="col-sm-6">
+				<h4>U4 = Umschlag hinten außen</h4>
+				<img src="/images/icons/U4new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U4, Umschlag hinten außen" />
+			</div>
+			<div className="col-sm-6">
+				<h4>U1 = Titel vorne außen</h4>
+				<img src="/images/icons/U1new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U1, Titel vorne außen" />
+			</div>
 		</div>
-		<br /><h4>U2 = Innenseite links</h4>
-		<div><img src="/images/icons/U2new.png" style="width: 40%; border: solid 1px; padding: 0 8px 0" alt={"..."} />
+		<br />
+		<div className="row">
+			<div className="col-sm-6">
+				<h4>U2 = Innenseite links</h4>
+				<img src="/images/icons/U2new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U2, Innenseite links" />
+			</div>
+			<div className="col-sm-6">
+				<h4>U3 = Innenseite hinten rechts</h4>
+				<img src="/images/icons/U3new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U3, Innenseite hinten rechts" />
+			</div>
 		</div>
-		<br /><h4>U3 = Innenseite hinten rechts</h4>
-		<div><img src="/images/icons/U3new.png" style="width: 40%; border: solid 1px; padding: 0 8px 0" alt={"..."} />
-		</div>
-		<br /><h4>U4 = Umschlag hinten außen</h4>
-		<div><img src="/images/icons/U4new.png" style="width: 40%; border: solid 1px; padding: 0 8px 0"alt={"..."} /></div>
 		<br />
 		<br />
 		<h4>Formel für die Rückenstärke - Softcover:</h4>
@@ -144,12 +154,4 @@ import Einbanddecke from "../src/components/einbanddecke"
 	<br />
 	<Einbanddecke />
 	<br />
-</div>
-<div className="flowing-text">
-	<h2>Downloads</h2>
-		<ul>
-			<li><a href="/images/Softcover.pdf" target="_blank">Softcover</a></li>
-
-			<li><a href="/images/Hardcover.pdf" target="_blank">Hardcover</a></li>
-		</ul>
 </div>
