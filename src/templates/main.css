@@ -10703,3 +10703,23 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 #checklist .form-group:has(button) br {
 	display: none;
 }
+
+/* Bindearten: Sprungziele unter der festen Navigation freihalten, Icons neben dem Text */
+.ba-ziel {
+	scroll-margin-top: 150px;
+}
+
+.ba-icon {
+	text-align: center;
+}
+
+.ba-icon img {
+	width: 100%;
+	max-width: 260px;
+}
+
+@media (max-width: 767px) {
+	.ba-ziel {
+		scroll-margin-top: 80px;
+	}
+}
