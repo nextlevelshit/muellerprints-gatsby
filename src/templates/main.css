@@ -10714,8 +10714,8 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 }
 
 .ba-icon img {
-	width: 100%;
-	max-width: 260px;
+	width: 75%;
+	max-width: 195px;
 }
 
 @media (max-width: 767px) {
