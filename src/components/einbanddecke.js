@@ -4,12 +4,16 @@ import React, { useState } from "react"
 
 // Feld: [Name, Beschriftung, Vorgabe in mm, kleinster Wert, größter Wert]
 const FELDER = [
-	["deckelbreite", "Deckelbreite", 100, 1, 2000],
-	["hoehe", "Höhe (Deckel und Rückeneinlage)", 150, 1, 2000],
-	["rueckeneinlage", "Rückeneinlage", 30, 1, 2000],
+	["buchbreite", "Breite Buchblock", 210, 4, 2000],
+	["buchhoehe", "Höhe Buchblock", 297, 1, 2000],
+	["ruecken", "Rückenstärke", 20, 1, 2000],
 	["falz", "Falz", 8, 0, 100],
 	["einschlag", "Einschlag je Seite", 15, 0, 100],
 ]
+
+// Regeln der Buchbinderei (wie in Flimnap): Deckel je 3 mm schmaler als die Buchseite, oben und unten je 2,5 mm höher
+const DECKEL_BREITE_ABZUG = 3
+const DECKEL_HOEHE_ZUGABE = 2.5
 
 const VORSCHAU = [620, 430]
 const SCHRIFT = 13
@@ -31,6 +35,9 @@ export function masse(eingaben) {
 			return { fehler: `${name}: erlaubt sind ${mm(kleinst)} bis ${mm(groesst)} mm.` }
 		m[feld] = zahl
 	}
+	m.deckelbreite = m.buchbreite - DECKEL_BREITE_ABZUG
+	m.hoehe = m.buchhoehe + 2 * DECKEL_HOEHE_ZUGABE
+	m.rueckeneinlage = m.ruecken
 	m.bezugBreite = 2 * m.deckelbreite + 2 * m.falz + m.rueckeneinlage + 2 * m.einschlag
 	m.bezugHoehe = m.hoehe + 2 * m.einschlag
 	return m
@@ -130,6 +137,8 @@ export default function Einbanddecke() {
 							}} />
 					</div>
 				))}
+				<p><small>Die Deckel werden automatisch berechnet: 3 mm schmaler als der Buchblock, oben und unten je 2,5 mm höher.
+					Rückeneinlage = Rückenstärke.</small></p>
 			</form>
 			<div className="col-sm-8" aria-live="polite">
 				{m.fehler ? (
