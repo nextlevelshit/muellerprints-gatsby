@@ -1,0 +1,157 @@
+// Hardcover-Rechner (Ganzleinen · Papierbezug), übernommen aus Flimnap (app/einbanddecke.py):
+// Bezug = (2 × Deckelbreite + 2 × Falz + Rückeneinlage + 2 × Einschlag) × (Höhe + 2 × Einschlag)
+import React, { useState } from "react"
+
+// Feld: [Name, Beschriftung, Vorgabe in mm, kleinster Wert, größter Wert]
+const FELDER = [
+	["deckelbreite", "Deckelbreite", 100, 1, 2000],
+	["hoehe", "Höhe (Deckel und Rückeneinlage)", 150, 1, 2000],
+	["rueckeneinlage", "Rückeneinlage", 30, 1, 2000],
+	["falz", "Falz", 8, 0, 100],
+	["einschlag", "Einschlag je Seite", 15, 0, 100],
+]
+
+const VORSCHAU = [620, 430]
+const SCHRIFT = 13
+const PAPPE = ["#cbd5e1", "#64748b"]
+const BEZUG = ["#fde68a", "#ca8a04"]
+const MASS = "#378add"
+
+const mm = wert => wert.toFixed(1).replace(".", ",")
+const kurz = wert => mm(wert).replace(/,0$/, "")
+
+// Leeres Feld = Vorgabe, Komma erlaubt
+export function masse(eingaben) {
+	const m = {}
+	for (const [feld, name, vorgabe, kleinst, groesst] of FELDER) {
+		const roh = String(eingaben[feld] ?? "").trim().replace(",", ".")
+		const zahl = roh ? Number(roh) : vorgabe
+		if (!Number.isFinite(zahl)) return { fehler: `${name}: bitte eine Zahl eintragen.` }
+		if (zahl < kleinst || zahl > groesst)
+			return { fehler: `${name}: erlaubt sind ${mm(kleinst)} bis ${mm(groesst)} mm.` }
+		m[feld] = zahl
+	}
+	m.bezugBreite = 2 * m.deckelbreite + 2 * m.falz + m.rueckeneinlage + 2 * m.einschlag
+	m.bezugHoehe = m.hoehe + 2 * m.einschlag
+	return m
+}
+
+function Zeichnung({ m }) {
+	const { deckelbreite: w, hoehe: h, rueckeneinlage: rueck, falz: f, einschlag: e, bezugBreite: breite, bezugHoehe: hoehe } = m
+	const s = Math.min(VORSCHAU[0] / breite, VORSCHAU[1] / hoehe)
+	const ox = 5.2 * SCHRIFT, oy = 4.6 * SCHRIFT
+	const X = v => ox + v * s
+	const Y = v => oy + v * s
+	const teile = []
+	const rechteck = (x, y, b, ho, farbe) => teile.push(
+		<rect key={teile.length} x={x} y={y} width={b} height={ho} fill={farbe[0]} stroke={farbe[1]} strokeWidth={SCHRIFT / 14} />)
+	const linie = (x1, y1, x2, y2) => teile.push(
+		<line key={teile.length} x1={x1} y1={y1} x2={x2} y2={y2} stroke={MASS} strokeWidth={SCHRIFT / 14} />)
+	const text = (x, y, inhalt, anker = "start", fett = false, dreh = false) => teile.push(
+		<text key={teile.length} x={x} y={y} fill="#000" fontFamily="Helvetica,Arial,sans-serif" fontSize={SCHRIFT}
+			textAnchor={anker} fontWeight={fett ? "bold" : "normal"} transform={dreh ? `rotate(-90 ${x} ${y})` : undefined}>{inhalt}</text>)
+	const waagerecht = (x1, x2, y) => {
+		linie(X(x1), y, X(x2), y)
+		for (const x of [x1, x2]) linie(X(x), y - 0.3 * SCHRIFT, X(x), y + 0.3 * SCHRIFT)
+	}
+	const senkrecht = (y1, y2, x) => {
+		linie(x, Y(y1), x, Y(y2))
+		for (const y of [y1, y2]) linie(x - 0.3 * SCHRIFT, Y(y), x + 0.3 * SCHRIFT, Y(y))
+	}
+	const beschriftet = (x1, x2, y, inhalt) => {
+		waagerecht(x1, x2, y)
+		const woerter = inhalt.split(" ")
+		const passt = inhalt.length * 0.56 * SCHRIFT <= (x2 - x1) * s
+		text(X((x1 + x2) / 2), y - 0.4 * SCHRIFT, passt ? inhalt : woerter[woerter.length - 2], "middle")
+	}
+
+	// Bezug, darauf die Deckelpappen und die Rückeneinlage
+	rechteck(ox, oy, breite * s, hoehe * s, BEZUG)
+	const deckel1 = e, einlage = e + w + f, deckel2 = e + w + 2 * f + rueck
+	for (const [x, b] of [[deckel1, w], [einlage, rueck], [deckel2, w]]) rechteck(X(x), Y(e), b * s, h * s, PAPPE)
+
+	// oben: Deckel, Rückeneinlage, Deckel; darüber die beiden Falze
+	const reihe1 = oy - 0.8 * SCHRIFT, reihe2 = oy - 2.7 * SCHRIFT
+	beschriftet(deckel1, deckel1 + w, reihe1, `Deckel ${kurz(w)} mm`)
+	waagerecht(einlage, einlage + rueck, reihe1)
+	text(X(einlage + rueck / 2), reihe1 - 0.4 * SCHRIFT, kurz(rueck), "middle", true)
+	beschriftet(deckel2, deckel2 + w, reihe1, `Deckel ${kurz(w)} mm`)
+	for (const [x, anker, versatz] of [[deckel1 + w, "end", 0.3], [einlage + rueck, "start", -0.3]]) {
+		waagerecht(x, x + f, reihe2)
+		text(X(x + f / 2) + versatz * SCHRIFT, reihe2 - 0.4 * SCHRIFT, `Falz ${kurz(f)}`, anker)
+	}
+	// links Einschlag, rechts Höhe von Deckel und Bezug
+	senkrecht(0, e, ox - 0.7 * SCHRIFT)
+	text(ox - 1.2 * SCHRIFT, Y(e / 2) + 0.35 * SCHRIFT, `${kurz(e)} mm`, "end")
+	for (const [abstand, von, bis, inhalt] of [[1.0, e, e + h, `Deckel ${kurz(h)} mm`], [3.3, 0, hoehe, `Bezug ${kurz(hoehe)} mm`]]) {
+		const x = ox + breite * s + abstand * SCHRIFT
+		senkrecht(von, bis, x)
+		text(x + 1.15 * SCHRIFT, Y((von + bis) / 2), inhalt, "middle", false, true)
+	}
+	// unten: Gesamtbreite des Bezugs
+	const unten = oy + hoehe * s + 1.9 * SCHRIFT
+	beschriftet(0, breite, unten, `Bezug ${kurz(breite)} mm`)
+
+	const gesamtBreite = ox + breite * s + 5.4 * SCHRIFT, gesamtHoehe = unten + 0.8 * SCHRIFT
+	return (
+		<svg viewBox={`0 0 ${gesamtBreite} ${gesamtHoehe}`} width={gesamtBreite} role="img" aria-label="Zeichnung der Einbanddecke"
+			style={{ display: "block", maxWidth: "100%", height: "auto", margin: "0 auto" }}>
+			{teile}
+		</svg>
+	)
+}
+
+const legende = farbe => ({
+	display: "inline-block", width: 14, height: 14, marginRight: 6, verticalAlign: "-2px",
+	background: farbe[0], border: `1px solid ${farbe[1]}`,
+})
+
+export default function Einbanddecke() {
+	const [eingaben, setEingaben] = useState({})
+	const m = masse(eingaben)
+	const zuschnitt = m.fehler ? [] : [
+		["2 × Deckelpappen", m.deckelbreite, m.hoehe],
+		["1 × Rückeneinlage", m.rueckeneinlage, m.hoehe],
+		["1 × Bezug mit Einschlag", m.bezugBreite, m.bezugHoehe],
+	]
+
+	return (
+		<div className="row">
+			<form className="col-sm-4" onSubmit={event => event.preventDefault()}>
+				{FELDER.map(([feld, name, vorgabe]) => (
+					<div className="form-group" key={feld}>
+						<label htmlFor={`ed-${feld}`}>{name} (mm)</label>
+						<input type="text" inputMode="decimal" className="form-control" id={`ed-${feld}`} name={feld}
+							placeholder={String(vorgabe)} value={eingaben[feld] ?? ""}
+							onChange={event => {
+								const wert = event.target.value
+								setEingaben(alt => ({ ...alt, [feld]: wert }))
+							}} />
+					</div>
+				))}
+			</form>
+			<div className="col-sm-8" aria-live="polite">
+				{m.fehler ? (
+					<p role="alert" className="alert alert-danger">{m.fehler}</p>
+				) : (
+					<>
+						<p>
+							<span style={{ marginRight: 20 }}><i style={legende(PAPPE)} />Deckel und Rückeneinlage</span>
+							<span><i style={legende(BEZUG)} />Bezug mit Einschlag</span>
+						</p>
+						<div style={{ background: "#fff", borderRadius: 8, padding: 10 }}>
+							<Zeichnung m={m} />
+						</div>
+						<h4>Zuschnitt (Breite × Höhe)</h4>
+						{zuschnitt.map(([teil, breite, hoehe]) => (
+							<div key={teil} style={{ display: "flex", justifyContent: "space-between", maxWidth: 460 }}>
+								<span>{teil}</span>
+								<span>{mm(breite)} × {mm(hoehe)} mm</span>
+							</div>
+						))}
+					</>
+				)}
+			</div>
+		</div>
+	)
+}

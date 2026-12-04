@@ -93,7 +93,6 @@ const Meta = ({ pagePath = "", pageSEO }) => {
 			<script type="text/javascript" src="/scripts/anfrage-felder.js" />
 			<script type="text/javascript" src="/scripts/send-inquiry.js" />
 			<script type="text/javascript" src="/scripts/send-checklist.js" />
-			<script type="text/javascript" src="/scripts/hardcover-calculation.js" />
 		</Helmet>
 
 	)

@@ -7,6 +7,8 @@ description: Bindearten
 order: 4
 robots: follow
 ---
+import Einbanddecke from "../src/components/einbanddecke"
+
 <div class="row">
 	<div class="col-sm-2"><img src="/images/icons/HEFT-icon.svg" style="width: 100%; padding: 0 8px 0" alt="..." />
 	<p class="text-center">Singerstichheftung</p>
@@ -116,9 +118,9 @@ robots: follow
 		<h4>Formel für die Rückenstärke - Hardcover:</h4>
 		<li>Seitenanzahl ÷ 2 x ((Papiergewicht ÷ 1000) x Papiervolumen)) + ≈ x 3mm (Graupappe)</li>
 		<br />
-		<li>Legen den Umschlag bitte offen, plus einer Beschittzugabe von 18mm an allen vier Seiten an.</li>
-		<br />Umschlag außen von links nach rechts: 18mm + U4 + 5mm <small>(Gelenk)</small> + Rücken +
-		5mm <small>(Gelenk)</small> + U1 + 18mm
+		<li>Legen den Umschlag bitte offen, plus einem Einschlag von 15mm an allen vier Seiten an.</li>
+		<br />Umschlag außen von links nach rechts: 15mm + U4 + 8mm <small>(Falz)</small> + Rücken +
+		8mm <small>(Falz)</small> + U1 + 15mm
 		<br />Umschlag innen: U2 wird mit Vorsatzpapier beklebt, U3 mit Nachsatzpapier.
 		<br />
 		<br />
@@ -140,44 +142,8 @@ robots: follow
 	<br />
 	<h2>Hardcover Überzug online berechnen</h2>
 	<br />
-	<ul>
-		<div className="row col-md-6">
-			<div className="form-group">
-				<form method="get" name="calculation">
-					<div className="form-group">
-						<label for="width">Breite Buchblock (mm)</label>
-						<input type="number" className="form-control" id="width" name="width" placeholder="210 mm" />
-					</div>
-					<div className="form-group">
-						<label for="height">Höhe Buchblock (mm)</label>
-						<input type="number" className="form-control" id="height" name="height" placeholder="297 mm" />
-					</div>
-					<div className="form-group">
-						<label for="strength">Rückenstärke (mm)</label>
-						<input type="number" className="form-control" id="strength" name="strength" placeholder="20 mm" />
-					</div>
-					<br />
-					<div className="form-group">
-						<input type="button" className="btn btn-primary" value="Berechnen" onClick={() => gross()} />
-					</div>
-					<h3>Berechnetes Format</h3>
-					<div className="row">
-						<div className="form-group col-sm-6">
-							<label for="grossWidth">Breite (mm)</label>
-							<input type="text" className="form-control" id="gross-width" name="grossWidth"
-								   placeholder="480 mm" />
-						</div>
-						<div className="form-group col-sm-6">
-							<label for="grossHeight">Höhe (mm)</label>
-							<input type="text" className="form-control" id="gross-height" name="grossHeight"
-								   placeholder="333 mm" />
-						</div>
-					</div>
-				</form>
-			</div>
-		</div>
-		<br/>
-	</ul>
+	<Einbanddecke />
+	<br />
 </div>
 <div className="flowing-text">
 	<h2>Downloads</h2>
