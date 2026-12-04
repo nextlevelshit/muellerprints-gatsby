@@ -10626,6 +10626,14 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 	margin: 0;
 }
 
+/* Anfrage- und Bestellseite: Inhalt als mittige Spalte im Container */
+.formular-seite {
+	width: 100%;
+	max-width: 760px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
 /* Anfrage- und Bestellformular: kompakt, ab Tablet zwei Felder nebeneinander */
 #inquiry .col-sm-8 > h3,
 #checklist .col-sm-8 > h3 {
@@ -10657,7 +10665,6 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		align-items: end;
-		width: 66.66666667%;
 	}
 
 	#inquiry > .col-sm-8,
