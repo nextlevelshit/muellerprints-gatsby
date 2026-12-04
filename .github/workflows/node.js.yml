@@ -6,8 +6,11 @@ name: Publish to Telekom
 on:
   push:
     branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+
+# immer nur eine Veröffentlichung gleichzeitig
+concurrency:
+  group: veroeffentlichen
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -26,7 +29,12 @@ jobs:
       - run: npm ci --legacy-peer-deps --prefer-offline --no-audit --progress=false --registry https://registry.npmjs.org
       - run: npm run build
 
-      - name: SSH Clean
+      - name: Dateien zählen
+        id: zaehlen
+        run: echo "anzahl=$(cd public && find . -type f ! -path './.*' | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
+
+      # Die Website bleibt online: erst in einen Zwischenordner hochladen, dann umschalten
+      - name: Zwischenordner anlegen
         uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.TELEKOM_HOST }}
@@ -34,18 +42,37 @@ jobs:
           password: ${{ secrets.TELEKOM_PASS }}
           port: ${{ secrets.TELEKOM_PORT }}
           script: |
-            shopt -s extglob
-            rm -r /home/www/public_html/!(api.php) || true
+            rm -rf /home/www/deploy_neu
+            mkdir -p /home/www/deploy_neu
 
-      - name: SSH Copy
+      - name: Hochladen
         uses: youxingz/sshpass-scp-action@v3
-        if: always()
-        timeout-minutes: 10
+        timeout-minutes: 15
         with:
           host: ${{ secrets.TELEKOM_HOST }}
           user: ${{ secrets.TELEKOM_USER }}
           pass: ${{ secrets.TELEKOM_PASS }}
-          dist: /home/www/public_html
+          dist: /home/www/deploy_neu
           src: public/*
 
-
+      - name: Umschalten
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.TELEKOM_HOST }}
+          username: ${{ secrets.TELEKOM_USER }}
+          password: ${{ secrets.TELEKOM_PASS }}
+          port: ${{ secrets.TELEKOM_PORT }}
+          script: |
+            export NEU=/home/www/deploy_neu ZIEL=/home/www/public_html ANZAHL=${{ steps.zaehlen.outputs.anzahl }}
+            set -euo pipefail
+            # erst prüfen, ob der Upload vollständig ist; sonst bleibt die Website unverändert
+            test -f "$NEU/index.html"
+            test "$(find "$NEU" -type f | wc -l)" -eq "$ANZAHL"
+            # neue Dateien über die alten kopieren, danach Veraltetes entfernen (api.php und Punkt-Dateien bleiben)
+            cp -R "$NEU/." "$ZIEL/"
+            cd "$ZIEL"
+            find . -type f ! -path './.*' ! -path './api.php' | while IFS= read -r datei; do
+              [ -e "$NEU/$datei" ] || rm -- "$datei"
+            done
+            find . -mindepth 1 -depth -type d -empty ! -path './.*' -exec rmdir {} \;
+            rm -rf "$NEU"
