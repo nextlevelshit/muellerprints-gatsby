@@ -77,6 +77,12 @@ function zeichnung(m, s, SCHRIFT) {
 	const deckel1 = e, einlage = e + w + f, deckel2 = e + w + 2 * f + rueck
 	for (const [x, b] of [[deckel1, w], [einlage, rueck], [deckel2, w]]) rechteck(X(x), Y(e), b * s, h * s, PAPPE)
 
+	// Titelstand: von außen gesehen liegt U4 links und U1 rechts
+	for (const [x, seite, richtung] of [[deckel1, "U4", "rechts"], [deckel2, "U1", "links"]]) {
+		[seite, "Optische Mitte", `4 mm nach ${richtung}`].forEach((zeile, i) =>
+			text(X(x + w / 2), Y(e + h / 2) + (i * 1.4 - 1) * SCHRIFT, zeile, "middle", i === 0))
+	}
+
 	// oben: Deckel, Rückeneinlage, Deckel; darüber die beiden Falze
 	const reihe1 = oy - 0.8 * SCHRIFT, reihe2 = oy - 2.7 * SCHRIFT
 	beschriftet(deckel1, deckel1 + w, reihe1, `Deckel ${kurz(w)} mm`)
