@@ -10730,3 +10730,31 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 		scroll-margin-top: 80px;
 	}
 }
+
+/* Tabellen und Aufklapp-Infos in Textseiten (Bindearten) */
+.flowing-text table.table {
+	background: transparent;
+	width: 100%;
+	margin: 1em 0;
+	border-collapse: collapse;
+}
+
+.flowing-text table.table th,
+.flowing-text table.table td {
+	padding: 8px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.6);
+	text-align: left;
+	vertical-align: top;
+}
+
+.flowing-text table.table th {
+	background: rgba(0, 0, 0, 0.15);
+}
+
+.flowing-text details {
+	margin: 1em 0;
+}
+
+.flowing-text details summary {
+	cursor: pointer;
+}

@@ -3,7 +3,7 @@ layout: default
 title: Bindearten
 navigation: Bindearten
 background: blue-light
-description: Bindearten
+description: Welche Bindung passt zu Deinem Buch oder Heft? Übersicht, Seitenzahlen und Hinweise zum Anlegen der Dateien.
 order: 4
 robots: follow
 ---
@@ -11,21 +11,21 @@ import Einbanddecke from "../src/components/einbanddecke"
 
 <div class="row ba-ziel" id="uebersicht">
 	<div class="col-xs-4 col-sm-2"><a href="#heftung"><img src="/images/icons/HEFT-icon.svg" style="display: block; width: 75%; margin: 0 auto; padding: 0 6px" alt="" />
-	<p class="text-center">Singerstichheftung</p></a>
+	<p class="text-center">Heftung</p></a>
 	</div>
 
 	<div class="col-xs-4 col-sm-2"><a href="#wire-o"><img src="/images/icons/WIRE-O-icon.svg" style="display: block; width: 75%; margin: 0 auto; padding: 0 6px" alt="" />
-	<p class="text-center">Wire-O-Bindung</p></a>
+	<p class="text-center">Wire-O (Spirale)</p></a>
 	</div>
 
 	<div class="col-xs-4 col-sm-2"><a href="#fadenheftung"><img src="/images/icons/SOFT-icon.svg" style="display: block; width: 75%; margin: 0 auto; padding: 0 6px" alt="" />
-	<p class="text-center">Soft-naked (offener Rücken)</p></a>
+	<p class="text-center">Offene Fadenheftung, weich (Soft-naked)</p></a>
 	</div>
 
 	<div class="clearfix visible-xs-block"></div>
 
 	<div class="col-xs-4 col-sm-2"><a href="#fadenheftung"><img src="/images/icons/HARD-icon.svg" style="display: block; width: 75%; margin: 0 auto; padding: 0 6px" alt="" />
-	<p class="text-center">Hard-naked (offener Rücken)</p></a>
+	<p class="text-center">Offene Fadenheftung, fest (Hard-naked)</p></a>
 	</div>
 
 	<div class="col-xs-4 col-sm-2"><a href="#hardcover"><img src="/images/icons/HARDCOVER-icon.svg" style="display: block; width: 75%; margin: 0 auto; padding: 0 6px" alt="" />
@@ -38,43 +38,69 @@ import Einbanddecke from "../src/components/einbanddecke"
 
 </div>
 
-	<div className="flowing-text">
-		<br />
-		<h2>Bindearten im Überblick</h2>
-		<br />
+<div className="flowing-text">
+	<br />
+	<h2>Welche Bindung passt zu mir?</h2>
+	<br />
 
+	<table className="table table-bordered">
+		<thead>
+			<tr>
+				<th>Bindung</th>
+				<th>Passt gut für</th>
+				<th>Seitenzahl</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><a href="#heftung">Heftung</a> (Klammern oder Faden)</td>
+				<td>Hefte, Broschüren, Skripte</td>
+				<td>durch 4 teilbar, höchstens 80</td>
+			</tr>
+			<tr>
+				<td><a href="#wire-o">Wire-O</a> (Spirale)</td>
+				<td>Kalender, Notizbücher, alles, was flach aufliegen soll</td>
+				<td>frei wählbar</td>
+			</tr>
+			<tr>
+				<td><a href="#klebebindung">Klebebindung</a></td>
+				<td>Romane, Kataloge, Abschlussarbeiten</td>
+				<td>frei wählbar</td>
+			</tr>
+			<tr>
+				<td><a href="#fadenheftung">Offene Fadenheftung</a></td>
+				<td>Hochwertige Bücher und Fotobücher, die sich gut aufschlagen lassen</td>
+				<td>durch 4, 8, 12 oder 16 teilbar</td>
+			</tr>
+		</tbody>
+	</table>
+	<p>Zusätzlich wählst Du bei Büchern einen Umschlag: <a href="#softcover">Softcover</a> (weicher Kartonumschlag) oder <a href="#hardcover">Hardcover</a> (fester Einband).</p>
+
+	<h3>Wichtig bei jeder Bindung: die Seitenreihenfolge</h3>
 	<ul>
-		<h4>Seitenablauf, richtige Reihenfolge:</h4>
-		
-		<li>Der Inhalt eines Buches beginnt immer rechts.</li>
-		
-		<li>Wenn Dein Buch (Layout) links (Seite 2) anfangen soll, muß davor eine Leerseite (Seite 1)
-			eingefügt werden.</li>
+		<li>Der Inhalt eines Buches beginnt immer auf einer rechten Seite.</li>
+		<li>Soll Dein Layout links (Seite 2) anfangen, setze davor eine Leerseite als Seite 1.</li>
 	</ul>
+	<br />
+
 	<div className="row ba-ziel" id="heftung">
 		<div className="col-sm-4 col-sm-push-8">
 			<figure className="ba-icon">
-				<img src="/images/icons/HEFT-icon.svg" alt="Singerstichheftung" />
-				<figcaption>Singerstichheftung</figcaption>
+				<img src="/images/icons/HEFT-icon.svg" alt="Heftung" />
+				<figcaption>Heftung</figcaption>
 			</figure>
 		</div>
 		<div className="col-sm-8 col-sm-pull-4">
-	<ul>
-		<h3>Rückstich-, Singerstich-, und Fadenknoten-Rückstich Heftung</h3>
-
-		<li>Rückstichheftung: 2 Klammern im Rücken</li>
-
-		<li>Singerstichheftung: Faden durch Rücken oder seitlich gesteppt</li>
-
-		<li>Fadenknoten-Rückstichheftung: Schulheftbindung</li>
-
-		<li>Die Seitenanzahl des Inhalts muß durch 4 teilbar sein, sollte insgesamt aber nicht mehr als 80 Seiten
-			haben.</li>
-		<br />
-	</ul>
+			<h3>Heftung</h3>
+			<p>Die Seiten werden in der Mitte zusammengehalten, entweder mit zwei Metallklammern im Rücken (Rückstichheftung) oder mit Faden (Singerstich- bzw. Fadenknoten-Heftung, wie beim Schulheft).</p>
+			<ul>
+				<li>Die Seitenzahl muss durch 4 teilbar sein, z. B. 24, 28 oder 32. Fehlende Seiten füllst Du mit Leerseiten auf.</li>
+				<li>Mehr als 80 Seiten sind nicht sinnvoll. Dann ist eine andere Bindung besser.</li>
+			</ul>
 		</div>
 	</div>
 	<p><a href="#uebersicht">↑ zur Übersicht</a></p>
+
 	<div className="row ba-ziel" id="wire-o">
 		<div className="col-sm-4 col-sm-push-8">
 			<figure className="ba-icon">
@@ -83,58 +109,57 @@ import Einbanddecke from "../src/components/einbanddecke"
 			</figure>
 		</div>
 		<div className="col-sm-8 col-sm-pull-4">
-	<ul>
-		<h3>Wire-O-Bindung</h3>
-		<li>Standardfarbe der Spirale: silber-metallic oder schwarz.</li>
-		<li>Die Lochstanzung für die Spirale geht ≈10mm ins Blatt hinein.</li>
-		<br />
-	</ul>
+			<h3>Wire-O (Spirale)</h3>
+			<p>Eine Metallspirale hält die Seiten zusammen. Das Buch lässt sich komplett umschlagen und liegt flach auf.</p>
+			<ul>
+				<li>Die Spirale gibt es in Silber oder Schwarz.</li>
+				<li>Die Löcher für die Spirale reichen etwa 10 mm ins Blatt hinein. Setze dort nichts Wichtiges hin.</li>
+			</ul>
 		</div>
 	</div>
 	<p><a href="#uebersicht">↑ zur Übersicht</a></p>
-	<ul>
-		<h3>Klebebindung, Hotmelt oder PUR Klebebindung</h3>
 
-		<li>Eine Klebebindung besteht aus Einzelseiten. Die Seitenanzahl ist frei wählbar.</li>
+	<div className="row ba-ziel" id="klebebindung">
+		<div className="col-sm-12">
+			<h3>Klebebindung</h3>
+			<p>Die Einzelseiten werden am Rücken verklebt (Hotmelt- oder PUR-Kleber) und in einen Umschlag gesetzt.</p>
+			<ul>
+				<li>Die Seitenzahl ist frei wählbar.</li>
+				<li>Das Buch liegt aufgeschlagen nicht ganz flach auf. Dafür ist die Fadenheftung besser.</li>
+				<li>Der Umschlag ist immer eine eigene Datei und zählt nicht zum Inhalt.</li>
+			</ul>
+		</div>
+	</div>
+	<p><a href="#uebersicht">↑ zur Übersicht</a></p>
 
-		<li>Das Aufschlageverhalten des Buches ist nicht so gut, wie bei einer Fadenheftung, denn es liegt geöffnet nicht plan.</li>
-
-		<li>Der Umschlag zählt nicht zum Inhalt und muß immer als extra Datei angelegt werden.</li>
-		<br />
-	</ul>
 	<div className="row ba-ziel" id="fadenheftung">
 		<div className="col-sm-4 col-sm-push-8">
 			<figure className="ba-icon">
-				<img src="/images/icons/SOFT-icon.svg" alt="Soft-naked (offener Rücken)" />
-				<figcaption>Soft-naked (offener Rücken)</figcaption>
+				<img src="/images/icons/SOFT-icon.svg" alt="Offene Fadenheftung mit weichem Umschlag (Soft-naked)" />
+				<figcaption>Soft-naked (weich, offener Rücken)</figcaption>
 			</figure>
 			<figure className="ba-icon">
-				<img src="/images/icons/HARD-icon.svg" alt="Hard-naked (offener Rücken)" />
-				<figcaption>Hard-naked (offener Rücken)</figcaption>
+				<img src="/images/icons/HARD-icon.svg" alt="Offene Fadenheftung mit festem Umschlag (Hard-naked)" />
+				<figcaption>Hard-naked (fest, offener Rücken)</figcaption>
 			</figure>
 		</div>
 		<div className="col-sm-8 col-sm-pull-4">
-	<ul>
-		<h3>Fadenheftung oder offene Fadenheftung</h3>
-
-		<h4>Allgemein:</h4>
-
-		<li>Die Seitenanzahl muß durch 4, 8, 12 oder 16 teilbar sein.</li>
-		<li>In den meisten Fällen kann man von 12 ausgehen.</li>
-		<li>Bitte vorher telefonisch mit uns abklären! Je nach Papierstärke und Volumen, ist das unterschiedlich.</li>
-		<br />
-		<h4>Umschlag</h4>
-
-		<li>Die offene Fadenheftung kann mit Umschlagkarton (300g), Graupappekarton (2mm) und Hardcoverdecken beklebt
-			werden, <br />natürlich aber auch ohne Cover gebunden werden.</li>
-
-		<li>Soll ein Umschlagkarton (300g) oder ein Graupappekarton (2mm) aufkaschiert werden, dann muß die erste und
-			die letzte Seite im Dokument als Klebefläche leer (blanko) bleiben.</li>
-		<br />
-	</ul>
+			<h3>Offene Fadenheftung</h3>
+			<p>Die Seiten werden in Lagen mit Faden genäht. Der Faden bleibt am Rücken sichtbar, deshalb heißt es „offener Rücken“. Das Buch lässt sich sehr gut aufschlagen.</p>
+			<ul>
+				<li>Die Seitenzahl muss durch 4, 8, 12 oder 16 teilbar sein. In den meisten Fällen passt 12.</li>
+				<li>Welche Zahl bei Deinem Papier geht, hängt von Papierstärke und Umfang ab. Ruf uns bitte vorher kurz an.</li>
+			</ul>
+			<h4>Mit oder ohne Umschlag</h4>
+			<ul>
+				<li><b>Soft-naked:</b> mit weichem Umschlagkarton (300 g) oder ganz ohne Umschlag.</li>
+				<li><b>Hard-naked:</b> mit Graupappe (2 mm) oder Hardcoverdecken.</li>
+				<li>Wird ein Karton oder eine Graupappe aufgeklebt, lass die erste und die letzte Seite Deines Dokuments leer. Dort wird geklebt.</li>
+			</ul>
 		</div>
 	</div>
 	<p><a href="#uebersicht">↑ zur Übersicht</a></p>
+
 	<div className="row ba-ziel" id="softcover">
 		<div className="col-sm-4 col-sm-push-8">
 			<figure className="ba-icon">
@@ -143,47 +168,54 @@ import Einbanddecke from "../src/components/einbanddecke"
 			</figure>
 		</div>
 		<div className="col-sm-8 col-sm-pull-4">
-	<ul>
-		<h3>Softcover</h3>
-		<h4>Schema eines 4-seitigen Umschlags:</h4>
-	</ul>
+			<h3>Softcover</h3>
+			<p>Ein Umschlag aus festem Karton, der wie bei einem Taschenbuch um das Buch gelegt wird. Der Umschlag ist immer eine eigene Datei.</p>
+			<h4>Die vier Umschlagseiten</h4>
+			<ul>
+				<li><b>U1</b> = Titelseite (vorne außen)</li>
+				<li><b>U2</b> = Innenseite vorne</li>
+				<li><b>U3</b> = Innenseite hinten</li>
+				<li><b>U4</b> = Rückseite (hinten außen)</li>
+			</ul>
 		</div>
 	</div>
+
+	<div className="row">
+		<div className="col-sm-6">
+			<h4>U4 = Rückseite, außen</h4>
+			<img src="/images/icons/U4new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U4, Umschlag hinten außen" />
+		</div>
+		<div className="col-sm-6">
+			<h4>U1 = Titelseite, außen</h4>
+			<img src="/images/icons/U1new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U1, Titel vorne außen" />
+		</div>
+	</div>
+	<br />
+	<div className="row">
+		<div className="col-sm-6">
+			<h4>U2 = Innenseite vorne</h4>
+			<img src="/images/icons/U2new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U2, Innenseite links" />
+		</div>
+		<div className="col-sm-6">
+			<h4>U3 = Innenseite hinten</h4>
+			<img src="/images/icons/U3new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U3, Innenseite hinten rechts" />
+		</div>
+	</div>
+	<br />
+
+	<h4>So legst Du den Umschlag an</h4>
+	<p>Lege den Umschlag aufgeklappt als eine Fläche an, mit 5 mm Beschnitt an allen vier Seiten.</p>
 	<ul>
-		<br />
-		<div className="row">
-			<div className="col-sm-6">
-				<h4>U4 = Umschlag hinten außen</h4>
-				<img src="/images/icons/U4new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U4, Umschlag hinten außen" />
-			</div>
-			<div className="col-sm-6">
-				<h4>U1 = Titel vorne außen</h4>
-				<img src="/images/icons/U1new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U1, Titel vorne außen" />
-			</div>
-		</div>
-		<br />
-		<div className="row">
-			<div className="col-sm-6">
-				<h4>U2 = Innenseite links</h4>
-				<img src="/images/icons/U2new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U2, Innenseite links" />
-			</div>
-			<div className="col-sm-6">
-				<h4>U3 = Innenseite hinten rechts</h4>
-				<img src="/images/icons/U3new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U3, Innenseite hinten rechts" />
-			</div>
-		</div>
-		<br />
-		<br />
-		<h4>Formel für die Rückenstärke - Softcover:</h4>
-		<li>Seitenanzahl ÷ 2 x ((Papiergewicht ÷ 1000) x Papiervolumen)) + ≈ 1,5mm (Umschlagkarton)</li>
-		<br />
-		<li>Lege Deinen Umschlag bitte offen, plus einer Beschittzugabe von 5mm an allen vier Seiten an.</li>
-		<br />Umschlag außen von links nach rechts: 5mm + U4 + Rücken + U1 + 5mm
-		<br />Umschlag innen von links nach rechts: 5mm + U2 + Rücken + U3 + 5mm
-		<br />
-		<br />
+		<li><b>Außen</b> von links nach rechts: 5 mm Beschnitt, U4, Rücken, U1, 5 mm Beschnitt</li>
+		<li><b>Innen</b> von links nach rechts: 5 mm Beschnitt, U2, Rücken, U3, 5 mm Beschnitt</li>
 	</ul>
+	<p>Die Breite des Rückens berechnet der Rechner weiter unten für Dich. Du gibst nur Seitenzahl und Papier ein.</p>
+	<details>
+		<summary>Rückenstärke selbst ausrechnen (für Profis)</summary>
+		<p>Seitenanzahl ÷ 2 × (Papiergewicht ÷ 1000 × Papiervolumen) + ca. 1,5 mm (Umschlagkarton)</p>
+	</details>
 	<p><a href="#uebersicht">↑ zur Übersicht</a></p>
+
 	<div className="row ba-ziel" id="hardcover">
 		<div className="col-sm-4 col-sm-push-8">
 			<figure className="ba-icon">
@@ -192,41 +224,34 @@ import Einbanddecke from "../src/components/einbanddecke"
 			</figure>
 		</div>
 		<div className="col-sm-8 col-sm-pull-4">
-	<ul>
-		<h3>Hardcover</h3>
-		<li>Der Umschlag zählt nicht zum Inhalt und muß immer als extra Datei angelegt werden.</li>
-		<br />
-		<h4>Formel für die Rückenstärke - Hardcover:</h4>
-		<li>Seitenanzahl ÷ 2 x ((Papiergewicht ÷ 1000) x Papiervolumen)) + ≈ x 3mm (Graupappe)</li>
-		<br />
-		<li>Legen den Umschlag bitte offen, plus einem Einschlag von 15mm an allen vier Seiten an.</li>
-		<br />Umschlag außen von links nach rechts: 15mm + U4 + 8mm <small>(Falz)</small> + Rücken +
-		8mm <small>(Falz)</small> + U1 + 15mm
-		<br />Umschlag innen: U2 wird mit Vorsatzpapier beklebt, U3 mit Nachsatzpapier.
-		<br />
-		<br />
-	</ul>
+			<h3>Hardcover</h3>
+			<p>Ein fester Einband aus Pappe, mit Papier oder Leinen überzogen. Der Umschlag ist immer eine eigene Datei und zählt nicht zum Inhalt.</p>
+			<h4>So legst Du den Umschlag an</h4>
+			<p>Lege den Umschlag aufgeklappt als eine Fläche an, mit 15 mm Einschlag an allen vier Seiten. Der Einschlag wird um die Pappe nach innen geklappt.</p>
+			<ul>
+				<li><b>Außen</b> von links nach rechts: 15 mm Einschlag, U4, 8 mm Falz, Rücken, 8 mm Falz, U1, 15 mm Einschlag</li>
+				<li><b>Innen:</b> U2 wird mit Vorsatzpapier beklebt, U3 mit Nachsatzpapier.</li>
+			</ul>
+			<p>Der Falz ist die schmale Rille neben dem Rücken, in der sich der Deckel öffnen lässt.</p>
+			<p>Die Breite des Rückens berechnet der Rechner weiter unten.</p>
+			<details>
+				<summary>Rückenstärke selbst ausrechnen (für Profis)</summary>
+				<p>Seitenanzahl ÷ 2 × (Papiergewicht ÷ 1000 × Papiervolumen) + ca. 3 mm (Graupappe)</p>
+			</details>
 		</div>
 	</div>
 	<p><a href="#uebersicht">↑ zur Übersicht</a></p>
+
+	<h3>Vorsatz- und Nachsatzpapier</h3>
+	<p>Das ist ein stabiles Papier, das Buchblock und Hardcover-Deckel verbindet. Eine Hälfte wird innen auf den Deckel geklebt, die andere bleibt als freies Blatt vor bzw. nach dem Text.</p>
 	<ul>
-		<h3>Vorsatzpapier, Nachsatzpapier </h3>
-		Stabiles Papier, zur Verbindung von Buchdecke und Buchblock vor den Titel- und Schlussbogen geklebt.
-		<br />Doppelblätter, deren eine Seite als Spiegel auf die Deckelinnenpappe geklebt wird,
-		<br />während die andere, freie Seite sich als Fliegendes Blatt vor und nach dem Text befindet.
-		<br />
-		<br />
-		<li>Vor- und Nachsatzpapier kann ebenfalls bedruckt werden.</li>
-
-		<li>Es zählt jedoch nicht zum Inhalt und muß immer als gesonderte Datei angelegt werden.</li>
-
-		<li>Das Format von Vor- und Nachsatzpapier entspricht dem Deines Dokuments als Doppelseite plus einer
-			Beschittzugabe von 3mm ringsum.</li>
-		<br />
+		<li>Es kann bedruckt werden.</li>
+		<li>Es ist eine eigene Datei und zählt nicht zum Inhalt.</li>
+		<li>Format: Dein Seitenformat als Doppelseite, plus 3 mm Beschnitt rundherum.</li>
 	</ul>
 
 	<br />
-	<h2>Hardcover Überzug online berechnen</h2>
+	<h2>Hardcover-Überzug online berechnen</h2>
 	<br />
 	<Einbanddecke />
 	<br />
