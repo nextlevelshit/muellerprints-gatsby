@@ -18,7 +18,6 @@ const Header = ({ title: pageTitle, color, pagination, location }) => {
 					frontmatter {
 						background
 						description
-						badge
 						navigation
 						title
 					}
@@ -71,7 +70,6 @@ const Header = ({ title: pageTitle, color, pagination, location }) => {
 							>
 								<a href={`/${nav.slug}`}>
 									<div dangerouslySetInnerHTML={{ __html: nav.navigation }} />
-									{nav.badge && <span className="badge">{nav.badge}</span>}
 								</a>
 
 								{pagination && nav.slug.match(/beispiele/) && <ul className={"navbar-mobile-pagination"}>

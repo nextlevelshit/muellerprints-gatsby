@@ -10787,3 +10787,72 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 .ba-seite .ba-icon {
 	margin-bottom: 12px;
 }
+
+/* Einfache Mitteseiten (Urlaub, Shop) */
+.seite-mitte {
+	text-align: center;
+	max-width: 760px;
+	margin: 0 auto;
+}
+
+.seite-mitte h2 {
+	margin: 10px 0 24px;
+}
+
+.seite-karte {
+	display: block;
+	margin: 0 auto 24px;
+	padding: 28px 24px;
+	background: rgba(0, 0, 0, 0.15);
+	border-radius: 4px;
+}
+
+.seite-karte-weiss {
+	background: #fff;
+	max-width: 440px;
+	padding: 32px;
+}
+
+.seite-karte img {
+	width: 100%;
+	height: auto;
+}
+
+.seite-label {
+	margin: 0 0 8px;
+	font-size: 15px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	opacity: 0.85;
+}
+
+.seite-gross {
+	margin: 0;
+	font-size: 28px;
+	line-height: 1.4;
+	font-weight: bold;
+}
+
+.seite-knopf {
+	display: inline-block;
+	margin-top: 8px;
+	padding: 12px 28px;
+	background: rgba(0, 0, 0, 0.25);
+	border: 1px solid rgba(255, 255, 255, 0.6);
+	border-radius: 4px;
+	color: #fff;
+	text-decoration: none;
+}
+
+.seite-knopf:hover,
+.seite-knopf:focus {
+	background: rgba(0, 0, 0, 0.4);
+	color: #fff;
+	text-decoration: none;
+}
+
+@media (max-width: 767px) {
+	.seite-gross {
+		font-size: 22px;
+	}
+}
