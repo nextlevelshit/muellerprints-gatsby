@@ -10758,3 +10758,32 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 .flowing-text details summary {
 	cursor: pointer;
 }
+
+/* Bindearten: einheitliche Überschriften (dunkles Blau wie Tabellenkopf) und kleine Icons links */
+.ba-seite h2,
+.ba-seite h3 {
+	margin: 40px 0 16px;
+	padding: 8px 14px;
+	background: rgba(0, 0, 0, 0.15);
+}
+
+.ba-seite > h2:first-child {
+	margin-top: 0;
+}
+
+.ba-seite h4 {
+	margin: 20px 0 8px;
+}
+
+.ba-seite .ba-icon img {
+	width: 100%;
+	max-width: 90px;
+}
+
+.ba-seite .ba-icon figcaption {
+	font-size: 14px;
+}
+
+.ba-seite .ba-icon {
+	margin-bottom: 12px;
+}
