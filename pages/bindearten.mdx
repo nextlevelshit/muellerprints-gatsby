@@ -68,13 +68,18 @@ import Einbanddecke from "../src/components/einbanddecke"
 				<td>frei wählbar</td>
 			</tr>
 			<tr>
-				<td><a href="#fadenheftung">Offene Fadenheftung</a></td>
-				<td>Hochwertige Bücher und Fotobücher, die sich gut aufschlagen lassen</td>
+				<td><a href="#fadenheftung">Fadenheftung</a> (mit Umschlag oder offen)</td>
+				<td>Hochwertige Bücher und Fotobücher, die sich besonders gut aufschlagen lassen</td>
 				<td>durch 4, 8, 12 oder 16 teilbar</td>
 			</tr>
 		</tbody>
 	</table>
-	<p>Zusätzlich wählst Du bei Büchern einen Umschlag: <a href="#softcover">Softcover</a> (weicher Kartonumschlag) oder <a href="#hardcover">Hardcover</a> (fester Einband).</p>
+	<h3>Bindung und Umschlag</h3>
+	<p>Bei einem Buch wählst Du zwei Dinge: die <b>Bindung</b> (wie die Seiten zusammenhalten) und den <b>Umschlag</b> (<a href="#softcover">Softcover</a> aus Karton oder <a href="#hardcover">Hardcover</a> aus fester Pappe).</p>
+	<ul>
+		<li>Bei einem normalen Softcover oder Hardcover ist der Rücken des Buchblocks <b>nicht zu sehen</b>. Der Umschlag verdeckt Klebung oder Faden vollständig.</li>
+		<li>Nur bei den <b>naked-Varianten</b> (offene Fadenheftung) bleibt der Rücken sichtbar. Der Faden gehört dort zur Optik.</li>
+	</ul>
 
 	<h3>Wichtig bei jeder Bindung: die Seitenreihenfolge</h3>
 	<ul>
@@ -126,6 +131,7 @@ import Einbanddecke from "../src/components/einbanddecke"
 			<ul>
 				<li>Die Seitenzahl ist frei wählbar.</li>
 				<li>Das Buch liegt aufgeschlagen nicht ganz flach auf. Dafür ist die Fadenheftung besser.</li>
+				<li>Der Rücken ist unter dem Umschlag nicht zu sehen.</li>
 				<li>Der Umschlag ist immer eine eigene Datei und zählt nicht zum Inhalt.</li>
 			</ul>
 		</div>
@@ -144,13 +150,17 @@ import Einbanddecke from "../src/components/einbanddecke"
 			</figure>
 		</div>
 		<div className="col-sm-8 col-sm-pull-4">
-			<h3>Offene Fadenheftung</h3>
-			<p>Die Seiten werden in Lagen mit Faden genäht. Der Faden bleibt am Rücken sichtbar, deshalb heißt es „offener Rücken“. Das Buch lässt sich sehr gut aufschlagen.</p>
+			<h3>Fadenheftung</h3>
+			<p>Die Seiten werden in Lagen mit Faden genäht. Das Buch lässt sich sehr gut aufschlagen und liegt fast flach.</p>
+			<ul>
+				<li><b>Mit Softcover oder Hardcover:</b> Der Faden ist unter dem Umschlag nicht zu sehen. Das Buch lässt sich trotzdem fast so gut aufschlagen wie ein Naked-Buch.</li>
+				<li><b>Offen („naked“):</b> Der Rücken bleibt frei, der Faden ist sichtbar.</li>
+			</ul>
 			<ul>
 				<li>Die Seitenzahl muss durch 4, 8, 12 oder 16 teilbar sein. In den meisten Fällen passt 12.</li>
 				<li>Welche Zahl bei Deinem Papier geht, hängt von Papierstärke und Umfang ab. Ruf uns bitte vorher kurz an.</li>
 			</ul>
-			<h4>Mit oder ohne Umschlag</h4>
+			<h4>Die offenen Varianten (naked)</h4>
 			<ul>
 				<li><b>Soft-naked:</b> mit weichem Umschlagkarton (300 g) oder ganz ohne Umschlag.</li>
 				<li><b>Hard-naked:</b> mit Graupappe (2 mm) oder Hardcoverdecken.</li>
@@ -181,24 +191,21 @@ import Einbanddecke from "../src/components/einbanddecke"
 	</div>
 
 	<div className="row">
-		<div className="col-sm-6">
-			<h4>U4 = Rückseite, außen</h4>
-			<img src="/images/icons/U4new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U4, Umschlag hinten außen" />
+		<div className="col-xs-6 col-sm-3">
+			<h4>U4 = Rückseite</h4>
+			<img src="/images/icons/U4new.png" style={{width: "100%", border: "1px solid", padding: "0 4px"}} alt="U4, Umschlag hinten außen" />
 		</div>
-		<div className="col-sm-6">
-			<h4>U1 = Titelseite, außen</h4>
-			<img src="/images/icons/U1new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U1, Titel vorne außen" />
+		<div className="col-xs-6 col-sm-3">
+			<h4>U1 = Titelseite</h4>
+			<img src="/images/icons/U1new.png" style={{width: "100%", border: "1px solid", padding: "0 4px"}} alt="U1, Titel vorne außen" />
 		</div>
-	</div>
-	<br />
-	<div className="row">
-		<div className="col-sm-6">
-			<h4>U2 = Innenseite vorne</h4>
-			<img src="/images/icons/U2new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U2, Innenseite links" />
+		<div className="col-xs-6 col-sm-3">
+			<h4>U2 = Innen vorne</h4>
+			<img src="/images/icons/U2new.png" style={{width: "100%", border: "1px solid", padding: "0 4px"}} alt="U2, Innenseite vorne" />
 		</div>
-		<div className="col-sm-6">
-			<h4>U3 = Innenseite hinten</h4>
-			<img src="/images/icons/U3new.png" style={{width: "100%", border: "1px solid", padding: "0 8px"}} alt="U3, Innenseite hinten rechts" />
+		<div className="col-xs-6 col-sm-3">
+			<h4>U3 = Innen hinten</h4>
+			<img src="/images/icons/U3new.png" style={{width: "100%", border: "1px solid", padding: "0 4px"}} alt="U3, Innenseite hinten" />
 		</div>
 	</div>
 	<br />
@@ -209,11 +216,10 @@ import Einbanddecke from "../src/components/einbanddecke"
 		<li><b>Außen</b> von links nach rechts: 5 mm Beschnitt, U4, Rücken, U1, 5 mm Beschnitt</li>
 		<li><b>Innen</b> von links nach rechts: 5 mm Beschnitt, U2, Rücken, U3, 5 mm Beschnitt</li>
 	</ul>
-	<p>Die Breite des Rückens berechnet der Rechner weiter unten für Dich. Du gibst nur Seitenzahl und Papier ein.</p>
-	<details>
-		<summary>Rückenstärke selbst ausrechnen (für Profis)</summary>
-		<p>Seitenanzahl ÷ 2 × (Papiergewicht ÷ 1000 × Papiervolumen) + ca. 1,5 mm (Umschlagkarton)</p>
-	</details>
+	<p>Beim normalen Softcover liegt der Umschlag um den Buchblock, der Rücken des Buchblocks ist also nicht zu sehen. Die Rückenbreite im Umschlag-Layout muss aber genau zur Dicke Deines Buches passen.</p>
+	<p><b>Die Rückenbreite nennen wir Dir gern:</b> Sag uns Seitenzahl und Papier, wir sagen Dir die genaue Breite. Wer selbst rechnen möchte:</p>
+	<p><b>Rückenbreite = Seitenanzahl ÷ 2 × (Papiergewicht ÷ 1000 × Papiervolumen) + ca. 1,5 mm (Umschlagkarton)</b></p>
+	<p><small>Das Papiervolumen ist der Dickenfaktor des Papiers. Er ist je nach Papiersorte verschieden. Auch den nennen wir Dir gern.</small></p>
 	<p><a href="#uebersicht">↑ zur Übersicht</a></p>
 
 	<div className="row ba-ziel" id="hardcover">
@@ -233,11 +239,10 @@ import Einbanddecke from "../src/components/einbanddecke"
 				<li><b>Innen:</b> U2 wird mit Vorsatzpapier beklebt, U3 mit Nachsatzpapier.</li>
 			</ul>
 			<p>Der Falz ist die schmale Rille neben dem Rücken, in der sich der Deckel öffnen lässt.</p>
-			<p>Die Breite des Rückens berechnet der Rechner weiter unten.</p>
-			<details>
-				<summary>Rückenstärke selbst ausrechnen (für Profis)</summary>
-				<p>Seitenanzahl ÷ 2 × (Papiergewicht ÷ 1000 × Papiervolumen) + ca. 3 mm (Graupappe)</p>
-			</details>
+			<p>Beim normalen Hardcover ist der Rücken des Buchblocks nicht zu sehen. Der Einband verdeckt ihn.</p>
+			<p><b>Die Rückenstärke nennen wir Dir gern:</b> Sag uns Seitenzahl und Papier. Du trägst sie dann unten im Rechner ein. Zum Selbstrechnen:</p>
+			<p><b>Rückenstärke = Seitenanzahl ÷ 2 × (Papiergewicht ÷ 1000 × Papiervolumen) + ca. 3 mm (Graupappe)</b></p>
+			<p><small>Das Papiervolumen ist der Dickenfaktor des Papiers und je nach Sorte verschieden.</small></p>
 		</div>
 	</div>
 	<p><a href="#uebersicht">↑ zur Übersicht</a></p>
