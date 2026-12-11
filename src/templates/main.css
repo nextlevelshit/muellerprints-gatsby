@@ -10637,7 +10637,7 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 /* Anfrage- und Bestellformular: kompakt, ab Tablet zwei Felder nebeneinander */
 #inquiry .col-sm-8 > h3,
 #checklist .col-sm-8 > h3 {
-	margin: 14px 0 0;
+	margin: 40px 0 10px;
 }
 
 #inquiry .form-group,
@@ -10857,11 +10857,53 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 	}
 }
 
-/* Daten-Seite: Links in Weiß, unterstrichen, damit sie als Links erkennbar bleiben */
+/* Daten-Seite: Links weiß ohne Unterstrich, beim Überfahren dunkel */
 .flowing-text.daten-seite a,
-.flowing-text.daten-seite a:visited,
+.flowing-text.daten-seite a:visited {
+	color: #fff;
+	text-decoration: none;
+	transition: color 0.25s;
+}
+
 .flowing-text.daten-seite a:hover,
 .flowing-text.daten-seite a:focus {
-	color: #fff;
-	text-decoration: underline;
+	color: #222;
+	text-decoration: none;
+}
+
+/* Einheitliche Schrift und Abstände auf allen Textseiten */
+.flowing-text.ba-seite,
+.flowing-text-footer.ba-seite {
+	font-size: 17px;
+	line-height: 1.43;
+}
+
+.ba-seite p,
+.ba-seite ul,
+.ba-seite ol {
+	margin-top: 0;
+	margin-bottom: 12px;
+}
+
+.ba-seite p:last-child,
+.ba-seite ul:last-child,
+.ba-seite ol:last-child {
+	margin-bottom: 0;
+}
+
+.ba-seite h2 + :not(h2):not(h3),
+.ba-seite h3 + :not(h2):not(h3) {
+	margin-top: 0;
+}
+
+.formular-seite.ba-seite h3 + .row {
+	margin-top: -6px;
+}
+
+.ba-seite .text-small {
+	margin-top: 12px;
+}
+
+.ba-seite .row h5 {
+	margin-bottom: 0;
 }
