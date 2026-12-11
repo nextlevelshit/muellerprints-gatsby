@@ -10856,3 +10856,12 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 		font-size: 22px;
 	}
 }
+
+/* Daten-Seite: Links in Weiß, unterstrichen, damit sie als Links erkennbar bleiben */
+.flowing-text.daten-seite a,
+.flowing-text.daten-seite a:visited,
+.flowing-text.daten-seite a:hover,
+.flowing-text.daten-seite a:focus {
+	color: #fff;
+	text-decoration: underline;
+}
