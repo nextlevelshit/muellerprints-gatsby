@@ -10922,6 +10922,26 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 	white-space: nowrap;
 }
 
+.ed-mm {
+	display: block;
+	position: relative;
+}
+
+.ed-mm input.form-control {
+	padding-right: 40px;
+}
+
+.ed-mm i {
+	position: absolute;
+	right: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	font-style: normal;
+	font-size: 14px;
+	color: #fff;
+	pointer-events: none;
+}
+
 .ba-seite p.ed-hinweis {
 	margin: 10px 0 24px;
 	font-size: 14px;
@@ -11059,4 +11079,23 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 }
 .canvas-white {
 	--balken: #eeeeee;
+}
+
+/* Handy: Titel kleiner, damit sie in eine Zeile passen */
+@media (max-width: 767px) {
+	.ba-seite h2,
+	.ba-seite h3,
+	.seite-mitte h2 {
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+
+	.ba-seite h2,
+	.seite-mitte h2 {
+		font-size: 19px;
+	}
+
+	.ba-seite h3 {
+		font-size: 17px;
+	}
 }

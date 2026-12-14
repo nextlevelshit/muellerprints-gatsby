@@ -188,13 +188,16 @@ export default function Einbanddecke() {
 			<form className="ed-eingaben" onSubmit={event => event.preventDefault()}>
 				{FELDER.map(([feld, name, vorgabe]) => (
 					<div key={feld}>
-						<label htmlFor={`ed-${feld}`}>{name} (mm)</label>
+						<label htmlFor={`ed-${feld}`}>{name}</label>
+						<span className="ed-mm">
 						<input type="text" inputMode="decimal" className="form-control ed-feld" id={`ed-${feld}`} name={feld}
 							placeholder={String(vorgabe)} value={eingaben[feld] ?? ""}
 							onChange={event => {
 								const wert = event.target.value
 								setEingaben(alt => ({ ...alt, [feld]: wert }))
 							}} />
+						<i aria-hidden="true">mm</i>
+						</span>
 					</div>
 				))}
 			</form>
