@@ -10792,6 +10792,7 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 /* Einfache Mitteseiten (Urlaub, Shop) */
 .seite-mitte {
 	text-align: center;
+	width: 100%;
 	max-width: 760px;
 	margin: 0 auto;
 }
