@@ -184,7 +184,7 @@ export default function Einbanddecke() {
 
 	return (
 		<div className="row">
-			<form className="col-sm-4" onSubmit={event => event.preventDefault()}>
+			<form className="col-sm-3" onSubmit={event => event.preventDefault()}>
 				<style>{".ed-feld, .ed-feld::placeholder { color: #fff !important; opacity: 1; }"}</style>
 				{FELDER.map(([feld, name, vorgabe]) => (
 					<div className="form-group" key={feld}>
@@ -200,7 +200,7 @@ export default function Einbanddecke() {
 				<p><small>Die Deckel werden automatisch berechnet: 3 mm schmaler als der Buchblock, oben und unten je 2,5 mm höher.
 					Rückeneinlage = Rückenstärke.</small></p>
 			</form>
-			<div className="col-sm-8" aria-live="polite">
+			<div className="col-sm-9" aria-live="polite">
 				{m.fehler ? (
 					<p role="alert" className="alert alert-danger">{m.fehler}</p>
 				) : (

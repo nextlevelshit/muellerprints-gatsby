@@ -10626,8 +10626,9 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 	margin: 0;
 }
 
-/* Anfrage- und Bestellseite: Inhalt als mittige Spalte im Container */
-.formular-seite {
+/* Alle Textseiten: Inhalt als gleich breite, mittige Spalte im Container */
+.formular-seite,
+.ba-seite:not(.seite-mitte) {
 	width: 100%;
 	max-width: 760px;
 	margin-left: auto;
@@ -10917,7 +10918,31 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 
 @media (min-width: 768px) {
 	.ed-rahmen {
-		width: 75%;
 		max-width: calc(var(--ed-breite) * 0.75 + 20px);
+	}
+}
+
+/* Impressum, AGB-artige Seiten: ohne seitlichen Innenabstand, damit sie so breit laufen wie alle anderen */
+.flowing-text-footer.ba-seite {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* Handy: Tabelle darf nicht über den Rand laufen; Impressum & Co. bekommen denselben Rand wie die anderen Seiten */
+@media (max-width: 767px) {
+	.flowing-text table.table {
+		font-size: 13px;
+		hyphens: auto;
+	}
+
+	.flowing-text table.table th,
+	.flowing-text table.table td {
+		padding: 6px;
+		overflow-wrap: anywhere;
+	}
+
+	.container > .col-md-12 {
+		padding-left: 0;
+		padding-right: 0;
 	}
 }
