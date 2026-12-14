@@ -65,30 +65,8 @@ const Meta = ({ pagePath = "", pageSEO }) => {
 			<meta name="twitter:url" content={url} />
 			<meta name="twitter:description" content={description} />
 			<meta name="twitter:image" content={image} />
-			{/* Matomo */}
-			<script type="text/javascript"
-					dangerouslySetInnerHTML={{
-						__html: `
-							var _paq = window._paq || [];
-							/* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-							_paq.push(['trackPageView']);
-							_paq.push(['enableLinkTracking']);
-							(function() {
-							var u="//picasso.uber.space/matomo/";
-							_paq.push(["setTrackerUrl", u+"matomo.php"]);
-							_paq.push(["setSiteId", "2"]);
-							var d=document, g=d.createElement("script"), s=d.getElementsByTagName("script")[0];
-							g.type="text/javascript"; g.async=true; g.defer=true; g.src=u+"matomo.js"; s.parentNode.insertBefore(g,s);
-						})
-						();
-						`
-					}}
-			/>
-			{/* End Matomo Code */}
 			<script
-				src="https://code.jquery.com/jquery-3.6.2.min.js"
-				integrity="sha256-2krYZKh//PcchRtd+H+VyyQoZ/e3EcrkxhM8ycwASPA="
-				crossOrigin="anonymous"></script>
+				src="/scripts/vendor/jquery-3.6.2.min.js"></script>
 			<script type="text/javascript" src="/scripts/scroll-top.js" />
 			<script type="text/javascript" src="/scripts/anfrage-felder.js" />
 			<script type="text/javascript" src="/scripts/send-inquiry.js" />
