@@ -112,6 +112,7 @@ function Zeichnung({ m }) {
 	const s = Math.min(VORSCHAU[0] / m.bezugBreite, VORSCHAU[1] / m.bezugHoehe)
 	const { teile, breite, hoehe } = zeichnung(m, s, SCHRIFT)
 	return (
+		<div className="ed-rahmen" style={{ "--ed-breite": `${breite}px` }}>
 		<svg viewBox={`0 0 ${breite} ${hoehe}`} width={breite} role="img" aria-label="Zeichnung der Einbanddecke"
 			style={{ display: "block", maxWidth: "100%", height: "auto", margin: "0 auto" }}>
 			{teile.map((t, i) => t.art === "rect"
@@ -122,6 +123,7 @@ function Zeichnung({ m }) {
 						textAnchor={t.anker} fontWeight={t.fett ? "bold" : "normal"}
 						transform={t.dreh ? `rotate(-90 ${t.x} ${t.y})` : undefined}>{t.text}</text>)}
 		</svg>
+		</div>
 	)
 }
 
@@ -207,9 +209,7 @@ export default function Einbanddecke() {
 							<span style={{ marginRight: 20 }}><i style={legende(PAPPE)} />Deckel und Rückeneinlage</span>
 							<span><i style={legende(BEZUG)} />Bezug mit Einschlag</span>
 						</p>
-						<div style={{ background: "#fff", borderRadius: 8, padding: 10 }}>
-							<Zeichnung m={m} />
-						</div>
+						<Zeichnung m={m} />
 						<p style={{ marginTop: 12 }}>
 							<button type="button" className="btn btn-primary" onClick={() => merkblattLaden(m, zuschnitt)}>
 								Merkblatt 1:1 (PDF)

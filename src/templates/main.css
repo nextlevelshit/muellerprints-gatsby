@@ -10907,3 +10907,17 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 .ba-seite .row h5 {
 	margin-bottom: 0;
 }
+
+/* Hardcover-Rechner: Zeichnung ab Tablet auf 75 %, auf dem Handy volle Breite (sonst unlesbar) */
+.ed-rahmen {
+	background: #fff;
+	border-radius: 8px;
+	padding: 10px;
+}
+
+@media (min-width: 768px) {
+	.ed-rahmen {
+		width: 75%;
+		max-width: calc(var(--ed-breite) * 0.75 + 20px);
+	}
+}
