@@ -114,7 +114,7 @@ function Zeichnung({ m }) {
 	return (
 		<div className="ed-rahmen" style={{ "--ed-breite": `${breite}px` }}>
 		<svg viewBox={`0 0 ${breite} ${hoehe}`} width={breite} role="img" aria-label="Zeichnung der Einbanddecke"
-			style={{ display: "block", maxWidth: "100%", height: "auto", margin: "0 auto" }}>
+			style={{ display: "block", height: "auto", margin: "0 auto" }}>
 			{teile.map((t, i) => t.art === "rect"
 				? <rect key={i} x={t.x} y={t.y} width={t.b} height={t.h} fill={t.fuell} stroke={t.linie} strokeWidth={t.strich} />
 				: t.art === "line"
@@ -183,11 +183,11 @@ export default function Einbanddecke() {
 	]
 
 	return (
-		<div className="row">
-			<form className="col-sm-3" onSubmit={event => event.preventDefault()}>
-				<style>{".ed-feld, .ed-feld::placeholder { color: #fff !important; opacity: 1; }"}</style>
+		<div className="ed">
+			<style>{".ed-feld, .ed-feld::placeholder { color: #fff !important; opacity: 1; }"}</style>
+			<form className="ed-eingaben" onSubmit={event => event.preventDefault()}>
 				{FELDER.map(([feld, name, vorgabe]) => (
-					<div className="form-group" key={feld}>
+					<div key={feld}>
 						<label htmlFor={`ed-${feld}`}>{name} (mm)</label>
 						<input type="text" inputMode="decimal" className="form-control ed-feld" id={`ed-${feld}`} name={feld}
 							placeholder={String(vorgabe)} value={eingaben[feld] ?? ""}
@@ -197,31 +197,33 @@ export default function Einbanddecke() {
 							}} />
 					</div>
 				))}
-				<p><small>Die Deckel werden automatisch berechnet: 3 mm schmaler als der Buchblock, oben und unten je 2,5 mm höher.
-					Rückeneinlage = Rückenstärke.</small></p>
 			</form>
-			<div className="col-sm-9" aria-live="polite">
+			<p className="ed-hinweis">Die Deckel werden automatisch berechnet: 3 mm schmaler als der Buchblock, oben und unten je
+				2,5 mm höher. Rückeneinlage = Rückenstärke.</p>
+			<div aria-live="polite">
 				{m.fehler ? (
 					<p role="alert" className="alert alert-danger">{m.fehler}</p>
 				) : (
 					<>
-						<p>
-							<span style={{ marginRight: 20 }}><i style={legende(PAPPE)} />Deckel und Rückeneinlage</span>
+						<p className="ed-legende">
+							<span><i style={legende(PAPPE)} />Deckel und Rückeneinlage</span>
 							<span><i style={legende(BEZUG)} />Bezug mit Einschlag</span>
 						</p>
 						<Zeichnung m={m} />
-						<p style={{ marginTop: 12 }}>
+						<div className="ed-unten">
+							<div className="ed-zuschnitt">
+								<h4>Zuschnitt (Breite × Höhe)</h4>
+								{zuschnitt.map(([teil, breite, hoehe]) => (
+									<div key={teil} style={{ display: "flex", justifyContent: "space-between" }}>
+										<span>{teil}</span>
+										<span>{mm(breite)} × {mm(hoehe)} mm</span>
+									</div>
+								))}
+							</div>
 							<button type="button" className="btn btn-primary" onClick={() => merkblattLaden(m, zuschnitt)}>
 								Merkblatt 1:1 (PDF)
 							</button>
-						</p>
-						<h4>Zuschnitt (Breite × Höhe)</h4>
-						{zuschnitt.map(([teil, breite, hoehe]) => (
-							<div key={teil} style={{ display: "flex", justifyContent: "space-between", maxWidth: 460 }}>
-								<span>{teil}</span>
-								<span>{mm(breite)} × {mm(hoehe)} mm</span>
-							</div>
-						))}
+						</div>
 					</>
 				)}
 			</div>

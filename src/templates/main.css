@@ -10749,7 +10749,7 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 }
 
 .flowing-text table.table th {
-	background: rgba(0, 0, 0, 0.15);
+	background: var(--balken, rgba(0, 0, 0, 0.15));
 }
 
 .flowing-text details {
@@ -10765,7 +10765,7 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 .ba-seite h3 {
 	margin: 40px 0 16px;
 	padding: 8px 14px;
-	background: rgba(0, 0, 0, 0.15);
+	background: var(--balken, rgba(0, 0, 0, 0.15));
 }
 
 .ba-seite > h2:first-child {
@@ -10804,7 +10804,7 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 	display: block;
 	margin: 0 auto 24px;
 	padding: 28px 24px;
-	background: rgba(0, 0, 0, 0.15);
+	background: var(--balken, rgba(0, 0, 0, 0.15));
 	border-radius: 4px;
 }
 
@@ -10909,16 +10909,65 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 	margin-bottom: 0;
 }
 
-/* Hardcover-Rechner: Zeichnung ab Tablet auf 75 %, auf dem Handy volle Breite (sonst unlesbar) */
+/* Hardcover-Rechner: Eingaben oben in einer Zeile, darunter die Zeichnung (ab Tablet auf 75 %) */
+.ed-eingaben {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 12px;
+	align-items: end;
+}
+
+.ed-eingaben label {
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.ba-seite p.ed-hinweis {
+	margin: 10px 0 24px;
+	font-size: 14px;
+}
+
+.ed-legende {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+}
+
 .ed-rahmen {
 	background: #fff;
 	border-radius: 8px;
 	padding: 10px;
 }
 
+.ed-rahmen svg {
+	max-width: 100%;
+}
+
+.ed-unten {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 16px;
+}
+
+.ed-zuschnitt {
+	flex: 0 1 460px;
+}
+
 @media (min-width: 768px) {
-	.ed-rahmen {
-		max-width: calc(var(--ed-breite) * 0.75 + 20px);
+	.ed-rahmen svg {
+		max-width: min(100%, calc(var(--ed-breite) * 0.75));
+	}
+}
+
+@media (max-width: 767px) {
+	.ed-eingaben {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.ed-zuschnitt {
+		flex-basis: 100%;
 	}
 }
 
@@ -10945,4 +10994,69 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 		padding-left: 0;
 		padding-right: 0;
 	}
+}
+
+/* Balkenfarbe je Hintergrund (gleicher Farbton, dunkler bzw. heller) */
+.canvas-yellow {
+	--balken: #fdfd2f;
+}
+.canvas-turquoise {
+	--balken: #92f8e1;
+}
+.canvas-turquoise-dark {
+	--balken: #48e6c4;
+}
+.canvas-red {
+	--balken: #c60f02;
+}
+.canvas-red-light {
+	--balken: #f9c2be;
+}
+.canvas-red-dark {
+	--balken: #78100a;
+}
+.canvas-green {
+	--balken: #039c2e;
+}
+.canvas-green-dark {
+	--balken: #1f4c2c;
+}
+.canvas-blue {
+	--balken: #022594;
+}
+.canvas-blue-light {
+	--balken: #3e62d8;
+}
+.canvas-gray {
+	--balken: #cfd0d2;
+}
+.canvas-gray-dark {
+	--balken: #4d4d50;
+}
+.canvas-gray-darker {
+	--balken: #18191b;
+}
+.canvas-cyan {
+	--balken: #007ba8;
+}
+.canvas-magenta {
+	--balken: #d100d1;
+}
+.canvas-orange {
+	--balken: #d16800;
+}
+.canvas-orange-dark {
+	--balken: #d14200;
+}
+.canvas-purple {
+	--balken: #360164;
+}
+.canvas-purple-light {
+	--balken: #6903c2;
+}
+.canvas-brand-primary {
+	--balken: #2f557d;
+}
+.canvas-white {
+	--balken: #eeeeee;
 }
