@@ -12,7 +12,7 @@
 
       .cls-1, .cls-2, .cls-3 {
         stroke-miterlimit: 10;
-        stroke-width: .2px;
+        stroke-width: .5px;
       }
 
       .cls-2 {
@@ -20,7 +20,7 @@
       }
 
       .cls-2, .cls-3 {
-        stroke: #9b9b9b;
+        stroke: #707070;
       }
 
       .cls-4 {

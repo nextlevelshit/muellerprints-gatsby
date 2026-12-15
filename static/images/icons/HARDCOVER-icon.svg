@@ -7,7 +7,7 @@
       }
 
       .cls-2 {
-        fill: #f5f5f5;
+        fill: #d5ddf2;
       }
 
       .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8 {
@@ -15,16 +15,16 @@
       }
 
       .cls-2, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8 {
-        stroke-width: .2px;
+        stroke-width: .5px;
       }
 
       .cls-2, .cls-5 {
-        stroke: #9b9b9b;
+        stroke: #707070;
       }
 
       .cls-3 {
         stroke-linecap: round;
-        stroke-width: .3px;
+        stroke-width: 1.1px;
       }
 
       .cls-3, .cls-9, .cls-6 {
@@ -44,7 +44,7 @@
       }
 
       .cls-5, .cls-7, .cls-11 {
-        fill: #ececec;
+        fill: #b9c6e6;
       }
 
       .cls-6, .cls-8 {

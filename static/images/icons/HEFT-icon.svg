@@ -22,9 +22,9 @@
       .cls-4 {
         fill: #fff;
         stroke: #20201e;
-        stroke-width: .2px;
+        stroke-width: .5px;
       }
-    </style>
+     .cls-1, .cls-2, .cls-3 { stroke-width: 2.2px; }</style>
   </defs>
   <!-- Generator: Adobe Illustrator 28.6.0, SVG Export Plug-In . SVG Version: 1.2.0 Build 709)  -->
   <g>
