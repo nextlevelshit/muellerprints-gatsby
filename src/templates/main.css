@@ -11019,7 +11019,7 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 
 /* Balkenfarbe je Hintergrund (gleicher Farbton, dunkler bzw. heller) */
 .canvas-yellow {
-	--balken: #fdfd2f;
+	--balken: #c9c900;
 }
 .canvas-turquoise {
 	--balken: #92f8e1;
