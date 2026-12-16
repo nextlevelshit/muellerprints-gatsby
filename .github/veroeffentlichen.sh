@@ -78,4 +78,18 @@ find . -mindepth 1 -depth -type d -empty ! -path './.*' -exec rmdir {} \;
 mv $STAND.neu $STAND
 rm -rf $NEU $NEU.liste
 ENDE
+# api.php auf das Formular-Backend zeigen lassen; die bisherige bleibt als Rückweg in $WWW/api.php.alt
+if [ -d formular ]; then
+  fern "cat > $WWW/api.php.neu" < .github/api.php
+  fern "bash -s" <<ENDE
+set -eu
+if ! grep -q "formular/api.php" $ZIEL/api.php 2>/dev/null; then
+  if [ -L $ZIEL/api.php ]; then echo "bisherige api.php war eine Verknuepfung"; fi
+  if [ -e $ZIEL/api.php ]; then cp -P $ZIEL/api.php $WWW/api.php.alt; fi
+fi
+# mv ersetzt auch eine Verknuepfung selbst, ohne ihr Ziel zu veraendern
+mv -f $WWW/api.php.neu $ZIEL/api.php
+ENDE
+fi
+
 echo "Veröffentlicht."
