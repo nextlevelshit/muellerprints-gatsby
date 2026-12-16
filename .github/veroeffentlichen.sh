@@ -48,6 +48,14 @@ done < "$arbeit/geaendert"
 if [ "$anzahl" -gt 0 ]; then hochladen "$arbeit/hoch" "$NEU"; fi
 fern "cat > $STAND.neu" < "$arbeit/neu"
 
+# Formular-Backend liegt neben der Website (nicht öffentlich abrufbar)
+if [ -d formular ]; then
+  fern "rm -rf $WWW/formular_neu && mkdir -p $WWW/formular_neu"
+  hochladen formular "$WWW/formular_neu"
+  fern "test -f $WWW/formular_neu/api.php && rm -rf $WWW/formular && mv $WWW/formular_neu $WWW/formular"
+  echo "Formular-Backend aktualisiert."
+fi
+
 # Umschalten
 fern "bash -s" <<ENDE
 set -euo pipefail
