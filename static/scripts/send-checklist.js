@@ -20,7 +20,11 @@ $(document).on('submit', '#checklist', function (event) {
       data: checklist,
       success: function () {
         $form.hide();
+        // Überschriften über dem ausgeblendeten Formular nicht leer stehen lassen
+        $form.closest('.row').prev('h3').hide();
         $('#success').show();
+        // zur Meldung springen: der Absende-Knopf steht weit unten
+        $('#success')[0].scrollIntoView({behavior: 'smooth', block: 'center'});
       },
       error: function (res) {
         let errors = res.responseJSON;
