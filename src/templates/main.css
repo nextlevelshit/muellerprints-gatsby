@@ -11101,9 +11101,10 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 	}
 }
 
-/* Mobil: Abstand zwischen Kopfbereich und erster Überschrift */
+/* Mobil: Abstand zwischen Kopfbereich, Inhalt und Footer */
 @media (max-width: 767px) {
 	main {
 		padding-top: 24px;
+		padding-bottom: 32px;
 	}
 }
