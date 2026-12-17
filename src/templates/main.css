@@ -11100,3 +11100,10 @@ input[type="date"].form-control::-webkit-date-and-time-value {
 		font-size: 17px;
 	}
 }
+
+/* Mobil: Abstand zwischen Kopfbereich und erster Überschrift */
+@media (max-width: 767px) {
+	main {
+		padding-top: 24px;
+	}
+}
