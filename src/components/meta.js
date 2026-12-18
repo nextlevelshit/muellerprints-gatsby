@@ -68,7 +68,7 @@ const Meta = ({ pagePath = "", pageSEO }) => {
 			<script
 				src="/scripts/vendor/jquery-3.6.2.min.js"></script>
 			<script type="text/javascript" src="/scripts/scroll-top.js" />
-			<script type="text/javascript" src="/scripts/anfrage-felder.js?v=2" />
+			<script type="text/javascript" src="/scripts/anfrage-felder.js?v=3" />
 			<script type="text/javascript" src="/scripts/send-inquiry.js?v=2" />
 			<script type="text/javascript" src="/scripts/send-checklist.js?v=2" />
 		</Helmet>

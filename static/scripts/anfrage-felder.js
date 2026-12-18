@@ -45,6 +45,7 @@
     var eigenes = f.format_wahl.value === 'eigenes';
     zeigen('gebunden', gebunden);
     zeigen('seiten', !blatt);
+    zeigen('klappe', gebunden && wert('klappe') === 'ja');
     zeigen('eigenes-format', eigenes);
     f.format_breite.required = f.format_hoehe.required = eigenes;
     f.seiten.required = !blatt;
@@ -57,6 +58,10 @@
     var coverPapier = [wert('papier_cover'), wert('grammatur_cover') && wert('grammatur_cover') + ' g'].filter(Boolean).join(' ');
     var cover = [wert('farbe_cover'), coverPapier, wert('folie') ? 'Folie ' + wert('folie') + ' 1-seitig' : ''].filter(Boolean).join(', ');
 
+    // Klappenumschlag: eigene Zeile, die die Schnelleingabe in die Felder des Klappenumschlags einträgt
+    var klappePapier = [wert('papier_klappe'), wert('grammatur_klappe') && wert('grammatur_klappe') + ' g'].filter(Boolean).join(' ');
+    var klappe = wert('klappe') === 'ja' ? [wert('farbe_klappe'), klappePapier].filter(Boolean).join(', ') || 'ja' : '';
+
     // Zeilen für die Schnelleingabe der Kalkulation (höchstens eine Zeile mit "Stichwort:",
     // sonst liest die Schnelleingabe den Text als Kundenmail und überliest den Rest)
     f.kalkulation.value = [
@@ -67,7 +72,8 @@
       wert('einband'),
       wert('bindung'),
       [wert('farbe'), papier].filter(Boolean).join(', '),
-      cover ? 'Cover: ' + cover : ''
+      cover ? 'Cover: ' + cover : '',
+      klappe === 'ja' ? 'Klappenumschlag' : klappe ? 'Klappenumschlag: ' + klappe : ''
     ].filter(Boolean).join('\n');
 
     // Felder, die der Mail-Server erwartet

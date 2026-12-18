@@ -259,6 +259,52 @@ order: 3
             <span className="help-block"/>
           </div>
         </div>
+        <div className="form-group" data-bereich="gebunden">
+          <label className="control-label col-sm-8">Klappenumschlag (Schutzumschlag)</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="klappe">
+              <option value="">Nein</option>
+              <option value="ja">Ja, mit Klappenumschlag</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="klappe" style={{display: 'none'}}>
+          <label className="control-label col-sm-8">Farbe Klappenumschlag</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="farbe_klappe" disabled>
+              <option value="">Weiß ich noch nicht</option>
+              <option value="4/0">Farbig, nur außen</option>
+              <option value="4/4">Farbig, außen und innen</option>
+              <option value="1/0">Schwarzweiß, nur außen</option>
+              <option value="1/1">Schwarzweiß, außen und innen</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="klappe" style={{display: 'none'}}>
+          <label className="control-label col-sm-8">Papier Klappenumschlag</label>
+          <div className="col-sm-8">
+            <select className="form-control" name="papier_klappe" disabled>
+              <option value="">Bitte beraten</option>
+              <option value="Munken Lynx">Munken Lynx</option>
+              <option value="Munken Polar">Munken Polar</option>
+              <option value="Munken Pure">Munken Pure</option>
+              <option value="Munken Kristall">Munken Kristall</option>
+              <option value="VIVUS89 matt weiß">VIVUS89 matt weiß</option>
+              <option value="CC glossy">CC glossy</option>
+              <option value="Color Copy">Color Copy</option>
+            </select>
+            <span className="help-block"/>
+          </div>
+        </div>
+        <div className="form-group" data-bereich="klappe" style={{display: 'none'}}>
+          <label className="control-label col-sm-8">Papierstärke Klappenumschlag in g/m² [falls bekannt]</label>
+          <div className="col-sm-8">
+            <input type="number" className="form-control" name="grammatur_klappe" min="80" max="450" step="1" disabled/>
+            <span className="help-block"/>
+          </div>
+        </div>
         <div className="form-group">
           <label className="control-label col-sm-8">Sonstige Wünsche</label>
           <div className="col-sm-8">
