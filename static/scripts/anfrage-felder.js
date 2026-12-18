@@ -53,6 +53,10 @@
     var seiten = blatt ? '1 Blatt' : (wert('seiten') ? wert('seiten') + ' Seiten' : '');
     var papier = [wert('papier'), wert('grammatur') && wert('grammatur') + ' g'].filter(Boolean).join(' ');
 
+    // Umschlag: eine Zeile „Cover: …“, die die Schnelleingabe in die Cover-Felder einträgt
+    var coverPapier = [wert('papier_cover'), wert('grammatur_cover') && wert('grammatur_cover') + ' g'].filter(Boolean).join(' ');
+    var cover = [wert('farbe_cover'), coverPapier, wert('folie') ? 'Folie ' + wert('folie') + ' 1-seitig' : ''].filter(Boolean).join(', ');
+
     // Zeilen für die Schnelleingabe der Kalkulation (höchstens eine Zeile mit "Stichwort:",
     // sonst liest die Schnelleingabe den Text als Kundenmail und überliest den Rest)
     f.kalkulation.value = [
@@ -63,7 +67,7 @@
       wert('einband'),
       wert('bindung'),
       [wert('farbe'), papier].filter(Boolean).join(', '),
-      wert('folie') ? 'Cover: Folie ' + wert('folie') + ' 1-seitig' : ''
+      cover ? 'Cover: ' + cover : ''
     ].filter(Boolean).join('\n');
 
     // Felder, die der Mail-Server erwartet
@@ -80,7 +84,7 @@
 
     // nur im Bestellformular
     if (f['cover-material']) {
-      f['cover-material'].value = gebunden ? 'noch offen' : 'ohne Cover';
+      f['cover-material'].value = gebunden ? (coverPapier || 'noch offen') : 'ohne Cover';
       f.date.value = wert('wunschtermin').split('-').reverse().join('.');
     }
   }
